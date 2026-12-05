@@ -192,14 +192,14 @@ test_that("the validation can be skipped", {
 
   expect_null(quick@performance)
   expect_null(quick@performance.plot)
-  expect_error(plot.sPLSDA.performance(DEprot.sPLSDA.object = quick))
+  expect_error(sPLSDA.performance.plot(DEprot.sPLSDA.object = quick))
 })
 
 
 test_that("no tuning is stored when keepX is provided", {
   expect_null(splsda@tuning)
   expect_null(splsda@tuning.plot)
-  expect_error(plot.sPLSDA.tuning(DEprot.sPLSDA.object = splsda))
+  expect_error(sPLSDA.tuning.plot(DEprot.sPLSDA.object = splsda))
 })
 
 
@@ -322,8 +322,8 @@ test_that("the VIP ranking is unsigned", {
 ##########################################################################################
 
 test_that("the scatters are generated", {
-  expect_true(inherits(plot.sPLSDA.scatter(DEprot.sPLSDA.object = splsda), "ggplot"))
-  expect_true(inherits(plot.sPLSDA.scatter(DEprot.sPLSDA.object = splsda,
+  expect_true(inherits(sPLSDA.scatter.plot(DEprot.sPLSDA.object = splsda), "ggplot"))
+  expect_true(inherits(sPLSDA.scatter.plot(DEprot.sPLSDA.object = splsda,
                                            comp.x = 1,
                                            comp.y = 3,
                                            shape.column = "replicate",
@@ -333,17 +333,17 @@ test_that("the scatters are generated", {
 
 
 test_that("axes and aesthetic columns that do not exist are rejected", {
-  expect_error(plot.sPLSDA.scatter(DEprot.sPLSDA.object = splsda, comp.x = 99))
-  expect_error(plot.sPLSDA.scatter(DEprot.sPLSDA.object = splsda, color.column = "not.a.column"))
-  expect_error(plot.sPLSDA.scatter(DEprot.sPLSDA.object = splsda, shape.column = "not.a.column"))
+  expect_error(sPLSDA.scatter.plot(DEprot.sPLSDA.object = splsda, comp.x = 99))
+  expect_error(sPLSDA.scatter.plot(DEprot.sPLSDA.object = splsda, color.column = "not.a.column"))
+  expect_error(sPLSDA.scatter.plot(DEprot.sPLSDA.object = splsda, shape.column = "not.a.column"))
 })
 
 
 test_that("the other plots are generated", {
-  expect_true(inherits(plot.sPLSDA.cumulative(DEprot.sPLSDA.object = splsda), "ggplot"))
-  expect_true(inherits(plot.sPLSDA.biplot(DEprot.sPLSDA.object = splsda, n.loadings = 5), "ggplot"))
-  expect_true(inherits(plot.sPLSDA.loadings(DEprot.sPLSDA.object = splsda, component = 1), "ggplot"))
-  expect_true(inherits(plot.sPLSDA.performance(DEprot.sPLSDA.object = splsda), "ggplot"))
+  expect_true(inherits(sPLSDA.cumulative.plot(DEprot.sPLSDA.object = splsda), "ggplot"))
+  expect_true(inherits(sPLSDA.biplot.plot(DEprot.sPLSDA.object = splsda, n.loadings = 5), "ggplot"))
+  expect_true(inherits(sPLSDA.loadings.plot(DEprot.sPLSDA.object = splsda, component = 1), "ggplot"))
+  expect_true(inherits(sPLSDA.performance.plot(DEprot.sPLSDA.object = splsda), "ggplot"))
   expect_true(inherits(splsda@cumulative.plot, "ggplot"))
 })
 
@@ -351,20 +351,20 @@ test_that("the other plots are generated", {
 test_that("the stability plot is generated when the folds were recorded", {
   skip_if(is.null(splsda@performance$stability))
 
-  expect_true(inherits(plot.sPLSDA.stability(DEprot.sPLSDA.object = splsda, component = 1), "ggplot"))
+  expect_true(inherits(sPLSDA.stability.plot(DEprot.sPLSDA.object = splsda, component = 1), "ggplot"))
 })
 
 
 test_that("the AUC plot is generated when the AUC was computed", {
   skip_if(is.null(splsda@performance$auc))
 
-  expect_true(inherits(plot.sPLSDA.auroc(DEprot.sPLSDA.object = splsda), "ggplot"))
+  expect_true(inherits(sPLSDA.auroc.plot(DEprot.sPLSDA.object = splsda), "ggplot"))
 })
 
 
 test_that("the plotting functions reject the wrong class", {
-  expect_error(plot.sPLSDA.scatter(DEprot.sPLSDA.object = dpo))
-  expect_error(plot.sPLSDA.loadings(DEprot.sPLSDA.object = "not an object"))
+  expect_error(sPLSDA.scatter.plot(DEprot.sPLSDA.object = dpo))
+  expect_error(sPLSDA.loadings.plot(DEprot.sPLSDA.object = "not an object"))
 })
 
 

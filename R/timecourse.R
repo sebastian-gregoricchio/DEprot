@@ -5,8 +5,8 @@
 #   analyze.timecourse()          spline-based trend testing + soft clustering
 #   rank.timecourse()             re-ranking without refitting
 #   get.timecourse.results()      results getter, with cluster subsetting
-#   plot.timecourse.protein()     trend of individual proteins
-#   plot.timecourse.profiles()    cluster profile panels
+#   timecourse.protein.plot()     trend of individual proteins
+#   timecourse.profiles.plot()    cluster profile panels
 #   heatmap.timecourse()          heatmap of the trending proteins, split by cluster
 #   timecourse.enrichment()       over-representation analyses (ORA) cluster by cluster
 #   .simulate.timecourse()        timecourse data simulator
@@ -502,7 +502,7 @@
 #'
 #' Schubert E. & Rousseeuw P.J. (2021). Fast and eager k-medoids clustering: O(k) runtime improvement of the PAM, CLARA, and CLARANS algorithms. \emph{Information Systems}, \strong{101}, 101804. \doi{10.1016/j.is.2021.101804}
 #'
-#' @seealso \code{\link{rank.timecourse}}, \code{\link{get.timecourse.results}}, \code{\link{plot.timecourse.protein}}, \code{\link{plot.timecourse.profiles}}
+#' @seealso \code{\link{rank.timecourse}}, \code{\link{get.timecourse.results}}, \code{\link{timecourse.protein.plot}}, \code{\link{timecourse.profiles.plot}}
 #'
 #' @importFrom splines ns
 #' @importFrom stats model.matrix predict setNames dist
@@ -969,7 +969,7 @@ analyze.timecourse =
 
     ## the profile plot is stored in the object, as done for the other DEprot classes
     if (!is.null(clusters)) {
-      tc@profile.plot = tryCatch(plot.timecourse.profiles(DEprot.timecourse.object = tc),
+      tc@profile.plot = tryCatch(timecourse.profiles.plot(DEprot.timecourse.object = tc),
                                  error = function(e) {return(NULL)})
     }
 
@@ -1120,7 +1120,7 @@ get.timecourse.results =
 ###                                     PLOTS                                           ###
 # ----------------------------------------------------------------------------------------
 
-#' @title plot.timecourse.protein
+#' @title timecourse.protein.plot
 #'
 #' @description Plots the temporal trend of one or more individual proteins: the measured values (one point per sample), the mean +/- SEM at each timepoint, and the trajectory fitted by \code{analyze.timecourse}.
 #'
@@ -1143,7 +1143,7 @@ get.timecourse.results =
 #'
 #' @return A plot of class ggplot2, facetted by protein when several proteins are provided.
 #'
-#' @seealso \code{\link{analyze.timecourse}}, \code{\link{plot.timecourse.profiles}}
+#' @seealso \code{\link{analyze.timecourse}}, \code{\link{timecourse.profiles.plot}}
 #'
 #' @import ggplot2
 #' @import ggtext
@@ -1153,9 +1153,9 @@ get.timecourse.results =
 #'
 #' @author Sebastian Gregoricchio
 #'
-#' @export plot.timecourse.protein
+#' @export timecourse.protein.plot
 
-plot.timecourse.protein =
+timecourse.protein.plot =
   function(DEprot.timecourse.object,
            protein.id,
            values = "counts",
@@ -1425,7 +1425,7 @@ plot.timecourse.protein =
 
 
 
-#' @title plot.timecourse.profiles
+#' @title timecourse.profiles.plot
 #'
 #' @description Plots the fitted trajectories of the trending proteins, one panel per cluster. The lines are colored by cluster membership (c-means) and the cluster centroid (trend line) is overlaid. With \code{values = "zscore"} this reproduces the classical Mfuzz-like representation.
 #'
@@ -1446,7 +1446,7 @@ plot.timecourse.protein =
 #'
 #' @return A plot of class ggplot2.
 #'
-#' @seealso \code{\link{analyze.timecourse}}, \code{\link{plot.timecourse.protein}}
+#' @seealso \code{\link{analyze.timecourse}}, \code{\link{timecourse.protein.plot}}
 #'
 #' @import ggplot2
 #' @import ggtext
@@ -1457,9 +1457,9 @@ plot.timecourse.protein =
 #'
 #' @author Sebastian Gregoricchio
 #'
-#' @export plot.timecourse.profiles
+#' @export timecourse.profiles.plot
 
-plot.timecourse.profiles =
+timecourse.profiles.plot =
   function(DEprot.timecourse.object,
            clusters = NULL,
            top.n = NULL,
@@ -1670,7 +1670,7 @@ plot.timecourse.profiles =
 #'
 #' @return A plot of class ggplot2.
 #'
-#' @seealso \code{\link{analyze.timecourse}}, \code{\link{plot.timecourse.profiles}}, \code{\link{timecourse.enrichment}}
+#' @seealso \code{\link{analyze.timecourse}}, \code{\link{timecourse.profiles.plot}}, \code{\link{timecourse.enrichment}}
 #'
 #' @import ggplot2
 #' @import ggtext

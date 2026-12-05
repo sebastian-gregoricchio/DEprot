@@ -81,7 +81,7 @@ A plot of class ggplot2.
 Plots a heatmap of the proteins showing a temporal trend, with the rows split by cluster. The values displayed can be the measured mean at each timepoint or the smooth trajectory fitted by \code{analyze.timecourse}.
 }
 \seealso{
-\code{\link{analyze.timecourse}}, \code{\link{plot.timecourse.profiles}}, \code{\link{timecourse.enrichment}}
+\code{\link{analyze.timecourse}}, \code{\link{timecourse.profiles.plot}}, \code{\link{timecourse.enrichment}}
 }
 \author{
 Sebastian Gregoricchio

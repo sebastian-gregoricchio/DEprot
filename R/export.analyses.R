@@ -163,7 +163,7 @@ export.analyses =
     if (isTRUE(verbose)) {message("Exporting an upset plot for all the contrasts requested...")}
     pdf(file = paste0(outdir,"/differential_analyses/differential_analyses_upsetplot.pdf"),
         width = 40, height = 10)
-    print(DEprot::plot.upset(DEprot.analyses.object = DEprot.analyses.object, contrast.subset = contrasts))
+    print(DEprot::upset.plot(DEprot.analyses.object = DEprot.analyses.object, contrast.subset = contrasts))
     invisible(dev.off())
 
 

@@ -9,6 +9,24 @@ title: "changeLog"
 
 <br>
 
+# DEprot v3.0.0 - December 5<sup>th</sup> 2026
+Changes needed for the CRAN submission. **This version breaks backward compatibility**: several exported functions have been renamed.
+
+- the exported functions whose name started with `plot.`, `diff.`, `filter.` or `rename.` have been renamed. R takes them for S3 methods of `plot()`, `diff()`, `dplyr::filter()` and `dplyr::rename()`, and `R CMD check` reports them because their arguments do not match those of the generics. The old names are no longer available:
+  - `plot.<name>()` is now `<name>.plot()`, e.g. `plot.volcano()` → `volcano.plot()`, `plot.PC.scatter.123()` → `PC.scatter.123.plot()`, `plot.sPLSDA.auroc()` → `sPLSDA.auroc.plot()`
+  - `diff.analyses()`, `diff.analyses.limma()`, `diff.analyses.proDA()` and `diff.analyses.prolfqua()` are now `run.diff.analyses()`, `run.diff.analyses.limma()`, `run.diff.analyses.proDA()` and `run.diff.analyses.prolfqua()`
+  - `filter.proteins()` → `proteins.filter()`, `filter.samples()` → `samples.filter()`, `rename.samples()` → `samples.rename()`
+- `aPEAR` moved from `Imports` to `Suggests`, since it has been archived on CRAN. When it is not installed the `pathway.network` slot of the enrichment results is `NULL`, and a message (once per session) reports how to install `aPEAR` from the CRAN archive
+- removed the check for new versions at loading, CRAN does not allow internet access when a package is loaded. The `DEprot.update_check` option is gone, and `rvcheck`, `curl` and `R.utils` are no longer dependencies
+- `prolfqua` moved from `Imports` to `Suggests`. It is now distributed by Bioconductor, but only for R >= 4.6: `run.diff.analyses.prolfqua()` checks that it is installed and reports how to install it otherwise. The `Remotes` field has been removed from the DESCRIPTION
+- `License` set to `GPL-3`; fixed the maintainer email in `Authors@R` and in the citation
+- the citation file uses `bibentry()` and reports the DOI of the article (doi:10.1093/nargab/lqag015)
+- the overview and time course vignettes have been moved to `vignettes/articles/`: they are now articles of the website only, and are not included in the package anymore (they take about 10 minutes to build and are larger than the size allowed by CRAN). Their address on the website does not change
+- added a short vignette (`vignette("DEprot")`) going through the main steps of an analysis. On the website it is the *Get started* page
+- `test.toolbox`, `dpo.imputed.counts` and `rime.dpo` are smaller: the plots they contain kept the environment of the function that built them, hence the whole analysis. Once serialized, `test.toolbox` goes from 363 to 85 MB and loads in 1.5 instead of 10 seconds; the data and the plots are unchanged. The new `inst/scripts/slim.datasets.R` is used by `mydataset.R` before saving the datasets
+
+<br>
+
 # DEprot [v2.1.0](https://github.com/sebastian-gregoricchio/DEprot/releases/tag/2.1.0) - September 18<sup>th</sup> 2026
 - added `estimate.power` function to compute sample size and power estimation
 - updated overview vignette, manual and tests accordingly

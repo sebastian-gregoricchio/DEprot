@@ -1,17 +1,17 @@
-test_that("filter.proteins works", {
-  expect_no_error(filter.proteins(DEprot.object = DEprot::test.toolbox$diff.exp.limma, proteins = c("protein.29","protein.30"), mode = "remove"))
+test_that("proteins.filter works", {
+  expect_no_error(proteins.filter(DEprot.object = DEprot::test.toolbox$diff.exp.limma, proteins = c("protein.29","protein.30"), mode = "remove"))
 })
 
 
 
 
 
-test_that("filter.samples: errors are returned if the object is not of class DEprot or Deprot.analyses", {
-  expect_error(filter.samples(DEprot.object = DEprot::unimputed.counts))
+test_that("samples.filter: errors are returned if the object is not of class DEprot or Deprot.analyses", {
+  expect_error(samples.filter(DEprot.object = DEprot::unimputed.counts))
 })
 
-test_that("filter.samples: function works on DEprot.analyses objects", {
-  expect_no_error(filter.samples(DEprot.object = DEprot::test.toolbox$diff.exp.limma,
+test_that("samples.filter: function works on DEprot.analyses objects", {
+  expect_no_error(samples.filter(DEprot.object = DEprot::test.toolbox$diff.exp.limma,
                                  samples = c("Sample_A", "Sample_D", "Sample_G", "Sample_J")))
 })
 
@@ -24,7 +24,7 @@ test_that("get.metadata works from DEprot", {
   expect_no_error(get.metadata(DEprot::test.toolbox$dpo.raw))
 })
 
-test_that("get.metadata works from diff.analyses", {
+test_that("get.metadata works from run.diff.analyses", {
   expect_no_error(get.metadata(DEprot::test.toolbox$diff.exp.limma))
 })
 
@@ -33,7 +33,7 @@ test_that("get.metadata works from PCA", {
 })
 
 test_that("get.metadata works from correlation", {
-  expect_no_error(get.metadata(plot.correlation.heatmap(DEprot.object = DEprot::test.toolbox$dpo.imp)))
+  expect_no_error(get.metadata(correlation.heatmap.plot(DEprot.object = DEprot::test.toolbox$dpo.imp)))
 })
 
 test_that("get.metadata does not work for not DEprot objects", {
@@ -92,8 +92,8 @@ test_that("remove.undetected.proteins returns an error if the type of data requi
 
 
 
-test_that("rename.samples works", {
-  expect_no_error(rename.samples(DEprot.object = DEprot::test.toolbox$dpo.imp, metadata.column = "column.id"))
+test_that("samples.rename works", {
+  expect_no_error(samples.rename(DEprot.object = DEprot::test.toolbox$dpo.imp, metadata.column = "column.id"))
 })
 
 

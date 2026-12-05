@@ -13,9 +13,9 @@
 #' The function writes a parameterised R Markdown document to a temporary file
 #' and renders it with \code{rmarkdown::render()}; all plots are produced with
 #' the native DEprot plotting functions (\code{\link{perform.PCA}},
-#' \code{\link{plot.PC.scatter.123}}, \code{\link{plot.PC.cumulative}},
-#' \code{\link{plot.correlation.heatmap}}, \code{\link{plot.volcano}} and
-#' \code{\link{plot.MA}}) or the plots already stored inside the object.
+#' \code{\link{PC.scatter.123.plot}}, \code{\link{PC.cumulative.plot}},
+#' \code{\link{correlation.heatmap.plot}}, \code{\link{volcano.plot}} and
+#' \code{\link{MA.plot}}) or the plots already stored inside the object.
 #'
 #' @param DEprot.object An object of class \code{DEprot} or \code{DEprot.analyses}.
 #' @param output.file String with the path (or file name) of the HTML file to create. A \code{.html} extension is added when missing. Default: \code{"DEprot.report.html"}.
@@ -523,7 +523,7 @@ if (inherits(pca.obj, "error")) {
   cat(sprintf("<p class='note'>PCA could not be computed: %s</p>\n", esc(conditionMessage(pca.obj))))
 } else {
   safe_print(
-    plot.PC.scatter.123(DEprot.PCA.object = pca.obj,
+    PC.scatter.123.plot(DEprot.PCA.object = pca.obj,
                         color.column = cfg$PCA.color.column,
                         shape.column = cfg$PCA.shape.column,
                         label.column = cfg$PCA.label.column),
@@ -534,7 +534,7 @@ if (inherits(pca.obj, "error")) {
 
 ```{r pca-cumulative, results='asis', fig.width=8, fig.height=4.5}
 if (!inherits(pca.obj, "error")) {
-  safe_print(plot.PC.cumulative(pca.obj), what = "PCA cumulative-variance plot")
+  safe_print(PC.cumulative.plot(pca.obj), what = "PCA cumulative-variance plot")
 }
 ```
 
@@ -546,7 +546,7 @@ if (is.null(methods.vec) || length(methods.vec) == 0) methods.vec <- "pearson"
 for (method in methods.vec) {
   cat(sprintf("\n\n### %s\n\n", tools::toTitleCase(method)))
   corr <- tryCatch(
-    plot.correlation.heatmap(DEprot.object = dpo,
+    correlation.heatmap.plot(DEprot.object = dpo,
                              correlation.method = method,
                              which.data = cfg$which.data,
                              display.values = cfg$correlation.display.values,
@@ -632,21 +632,21 @@ for (i in seq_along(res.list)) {
   rl <- res.list[[i]]
   cat(sprintf("\n\n### %s\n\n", contrast_label(i)))
 
-  ## Volcano plot. Generated via plot.volcano() (rather than reusing the stored
+  ## Volcano plot. Generated via volcano.plot() (rather than reusing the stored
   ## plot) so the top-N labels requested here are applied.
   cat("\n#### Volcano plot\n\n")
-  safe_print(plot.volcano(DEprot.analyses.object = dpo, contrast = i,
+  safe_print(volcano.plot(DEprot.analyses.object = dpo, contrast = i,
                           use.uncorrected.pvalue = isTRUE(cfg$volcano.use.uncorrected.pvalue),
                           label.top.n = cfg$top.n.proteins,
                           label.font.size = 3),
              what = "volcano plot")
   cat("\n\n")
 
-  ## MA-plot. Generated via plot.MA() (rather than reusing the stored plot) so
+  ## MA-plot. Generated via MA.plot() (rather than reusing the stored plot) so
   ## the top-N protein labels requested here are applied.
   if (isTRUE(cfg$show.MA.plot)) {
     cat("\n#### MA-plot\n\n")
-    safe_print(plot.MA(DEprot.analyses.object = dpo, contrast = i,
+    safe_print(MA.plot(DEprot.analyses.object = dpo, contrast = i,
                        label.top.n = cfg$top.n.proteins,
                        label.font.size = 3),
                what = "MA-plot")

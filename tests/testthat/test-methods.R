@@ -20,13 +20,13 @@ test_that("method-show for class DEprot.PCA works", {
 
 
 # test_that("method-show for class DEprot.correlation works", {
-#   correlation.heatmap = plot.correlation.heatmap(DEprot.object = DEprot::test.toolbox$dpo.imp)
+#   correlation.heatmap = correlation.heatmap.plot(DEprot.object = DEprot::test.toolbox$dpo.imp)
 #   expect_no_error(show(correlation.heatmap))
 # })
 
 
 # test_that("method-show for class DEprot.upset works", {
-#   upset = plot.upset(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma)
+#   upset = upset.plot(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma)
 #   expect_no_error(show(upset))
 # })
 

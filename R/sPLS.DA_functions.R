@@ -656,7 +656,7 @@
 #'
 #' @return A \code{DEprot.sPLSDA} object.
 #'
-#' @seealso \link{plot.sPLSDA.scatter}, \link{plot.sPLSDA.loadings}, \link{get.sPLSDA.proteins}, \link{sPLSDA.enrichment}, \link{perform.PCA}
+#' @seealso \link{sPLSDA.scatter.plot}, \link{sPLSDA.loadings.plot}, \link{get.sPLSDA.proteins}, \link{sPLSDA.enrichment}, \link{perform.PCA}
 #'
 #' @import dplyr
 #' @import ggplot2
@@ -1021,23 +1021,23 @@ perform.sPLSDA =
 
 
     DEprot.sPLSDA.object@cumulative.plot =
-      tryCatch(plot.sPLSDA.cumulative(DEprot.sPLSDA.object = DEprot.sPLSDA.object),
+      tryCatch(sPLSDA.cumulative.plot(DEprot.sPLSDA.object = DEprot.sPLSDA.object),
                error = function(e) {return(NULL)})
 
     DEprot.sPLSDA.object@scatter.plot.123 =
-      tryCatch(plot.sPLSDA.scatter.123(DEprot.sPLSDA.object = DEprot.sPLSDA.object,
+      tryCatch(sPLSDA.scatter.123.plot(DEprot.sPLSDA.object = DEprot.sPLSDA.object,
                                        color.column = group.column),
                error = function(e) {return(NULL)})
 
     if (!is.null(tuning)) {
       DEprot.sPLSDA.object@tuning.plot =
-        tryCatch(plot.sPLSDA.tuning(DEprot.sPLSDA.object = DEprot.sPLSDA.object),
+        tryCatch(sPLSDA.tuning.plot(DEprot.sPLSDA.object = DEprot.sPLSDA.object),
                  error = function(e) {return(NULL)})
     }
 
     if (!is.null(performance)) {
       DEprot.sPLSDA.object@performance.plot =
-        tryCatch(plot.sPLSDA.performance(DEprot.sPLSDA.object = DEprot.sPLSDA.object),
+        tryCatch(sPLSDA.performance.plot(DEprot.sPLSDA.object = DEprot.sPLSDA.object),
                  error = function(e) {return(NULL)})
     }
 
@@ -1367,7 +1367,7 @@ get.sPLSDA.ranking =
 #' @param dotplot.n Numeric value indicating the maximum number of categories to plot in the dotplot. Default: \code{10}.
 #'
 #' @details
-#' The object returned is a \code{DEprot.enrichResult}, the same class produced by \link{geneset.enrichment}, so the results of a sPLS-DA and those of a differential analysis can be handled by the same downstream functions (\link{NES.plot}, \link{plot.GSEA}, \link{simplify.enrichment}, \link{combine.enrichments}, \link{divergent.enrichment}).
+#' The object returned is a \code{DEprot.enrichResult}, the same class produced by \link{geneset.enrichment}, so the results of a sPLS-DA and those of a differential analysis can be handled by the same downstream functions (\link{NES.plot}, \link{GSEA.plot}, \link{simplify.enrichment}, \link{combine.enrichments}, \link{divergent.enrichment}).
 #'
 #' The background of the ORA is the list of the proteins that entered the model, which is the only sensible universe here: a protein that was never quantified had no chance of being selected.
 #'
@@ -1551,21 +1551,18 @@ sPLSDA.enrichment =
     ### Plots shared by the two modes
     ######################################################################################
 
-    pathway.network.clusters = tryCatch(aPEAR::findPathClusters(enrichment.discovery@result),
-                                        error = function(e) {return(NULL)})
+    pathway.network.clusters = .aPEAR.try(aPEAR::findPathClusters(enrichment.discovery@result))
 
     if (toupper(enrichment.type) == "GSEA") {
-      pathway.network.plot = tryCatch(aPEAR::enrichmentNetwork(enrichment.discovery@result,
-                                                               drawEllipses = TRUE,
-                                                               colorBy = "NES"),
-                                      error = function(e) {return(NULL)})
+      pathway.network.plot = .aPEAR.try(aPEAR::enrichmentNetwork(enrichment.discovery@result,
+                                                                 drawEllipses = TRUE,
+                                                                 colorBy = "NES"))
     } else {
-      pathway.network.plot = tryCatch(aPEAR::enrichmentNetwork(enrichment.discovery@result,
-                                                               colorBy = "pvalue",
-                                                               colorType = "pval",
-                                                               pCutoff = -5,
-                                                               nodeSize = "Count"),
-                                      error = function(e) {return(NULL)})
+      pathway.network.plot = .aPEAR.try(aPEAR::enrichmentNetwork(enrichment.discovery@result,
+                                                                 colorBy = "pvalue",
+                                                                 colorType = "pval",
+                                                                 pCutoff = -5,
+                                                                 nodeSize = "Count"))
     }
 
     protein.network = tryCatch(clusterProfiler::cnetplot(enrichment.discovery),

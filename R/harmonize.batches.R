@@ -182,7 +182,7 @@ harmonize.batches =
                                      no = paste0("ComBat, mode: ", ComBat.mode, ")")))
 
     batch.corrected.DEprot@boxplot.norm =
-      DEprot::plot.counts(DEprot.object = batch.corrected.DEprot,
+      DEprot::counts.plot(DEprot.object = batch.corrected.DEprot,
                           which.data = "normalized",
                           violin.color = "purple",
                           convert.log2 = TRUE,
@@ -216,7 +216,7 @@ harmonize.batches =
               call. = FALSE, immediate. = TRUE)
 
       batch.corrected.DEprot =
-        DEprot::filter.proteins(DEprot.object = batch.corrected.DEprot,
+        DEprot::proteins.filter(DEprot.object = batch.corrected.DEprot,
                                 proteins = removed.proteins,
                                 mode = "remove")
     }

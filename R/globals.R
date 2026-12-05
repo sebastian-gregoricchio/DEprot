@@ -42,7 +42,7 @@ utils::globalVariables(unique(c(
   # --- outliers module ---
   "metric.value", "flag", "n.flags", "outlier", "status", "mahalanobis.distance",
 
-  # --- estimate.power / diff.analyses / timecourse NSE ---
+  # --- estimate.power / run.diff.analyses / timecourse NSE ---
   "logFC", "name", "adj_pval", "t_statistic",
   "n.per.group", "average.power", "expected.TP", "facet.row",
 

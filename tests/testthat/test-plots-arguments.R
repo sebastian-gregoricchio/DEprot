@@ -376,11 +376,11 @@ test_that("wrong inputs are rejected", {
 
 
 
-################################    plot.correlation.heatmap    ##########################
+################################    correlation.heatmap.plot    ##########################
 
 test_that("the three correlation methods are accepted", {
   for (m in c("pearson", "spearman", "kendall")) {
-    corr <- plot.correlation.heatmap(DEprot.object = tb.dpo.imp,
+    corr <- correlation.heatmap.plot(DEprot.object = tb.dpo.imp,
                                      which.data = "imputed",
                                      correlation.method = m)
 
@@ -393,7 +393,7 @@ test_that("the three correlation methods are accepted", {
 test_that("the dendrogram can be moved and styled", {
   ## 'left'/'right' go through legendry::scale_y_dendro
   for (pos in c("left", "right")) {
-    corr <- suppressWarnings(plot.correlation.heatmap(DEprot.object = tb.dpo.imp,
+    corr <- suppressWarnings(correlation.heatmap.plot(DEprot.object = tb.dpo.imp,
                                                       which.data = "imputed",
                                                       dendrogram.position = pos,
                                                       dendrogram.color = "steelblue",
@@ -406,7 +406,7 @@ test_that("the dendrogram can be moved and styled", {
 test_that("the dendrogram can be placed on the x axis", {
   ## 'top'/'bottom' go through legendry::scale_x_dendro
   for (pos in c("top", "bottom")) {
-    corr <- suppressWarnings(plot.correlation.heatmap(DEprot.object = tb.dpo.imp,
+    corr <- suppressWarnings(correlation.heatmap.plot(DEprot.object = tb.dpo.imp,
                                                       which.data = "imputed",
                                                       dendrogram.position = pos,
                                                       dendrogram.color = "steelblue",
@@ -418,7 +418,7 @@ test_that("the dendrogram can be placed on the x axis", {
 
 
 test_that("the values displayed on the cells are configurable", {
-  shown <- plot.correlation.heatmap(DEprot.object = tb.dpo.imp,
+  shown <- correlation.heatmap.plot(DEprot.object = tb.dpo.imp,
                                     which.data = "imputed",
                                     display.values = TRUE,
                                     values.color = "black",
@@ -426,7 +426,7 @@ test_that("the values displayed on the cells are configurable", {
                                     values.font.size = 3,
                                     values.transparency = 0.7)
 
-  hidden <- plot.correlation.heatmap(DEprot.object = tb.dpo.imp,
+  hidden <- correlation.heatmap.plot(DEprot.object = tb.dpo.imp,
                                      which.data = "imputed",
                                      display.values = FALSE)
 
@@ -436,7 +436,7 @@ test_that("the values displayed on the cells are configurable", {
 
 
 test_that("the diagonal can be excluded and the scale tuned", {
-  corr <- plot.correlation.heatmap(DEprot.object = tb.dpo.imp,
+  corr <- correlation.heatmap.plot(DEprot.object = tb.dpo.imp,
                                    which.data = "imputed",
                                    exclude.diagonal = TRUE,
                                    correlation.scale.limits = c(NA, 1),
@@ -450,21 +450,21 @@ test_that("the diagonal can be excluded and the scale tuned", {
 
 
 test_that("wrong inputs are rejected", {
-  expect_error(plot.correlation.heatmap(DEprot.object = DEprot::sample.config))
-  expect_error(plot.correlation.heatmap(DEprot.object = tb.dpo.imp, which.data = "not.a.type"))
-  expect_error(plot.correlation.heatmap(DEprot.object = tb.dpo.imp,
+  expect_error(correlation.heatmap.plot(DEprot.object = DEprot::sample.config))
+  expect_error(correlation.heatmap.plot(DEprot.object = tb.dpo.imp, which.data = "not.a.type"))
+  expect_error(correlation.heatmap.plot(DEprot.object = tb.dpo.imp,
                                         correlation.method = "not.a.method"))
-  expect_error(plot.correlation.heatmap(DEprot.object = tb.dpo.imp,
+  expect_error(correlation.heatmap.plot(DEprot.object = tb.dpo.imp,
                                         sample.subset = "not.a.sample"))
 })
 
 
 
-######################################    plot.upset    ##################################
+######################################    upset.plot    ##################################
 
 test_that("the upset plot is generated and the contrasts can be subset", {
-  up <- plot.upset(DEprot.analyses.object = tb.limma)
-  subset.up <- plot.upset(DEprot.analyses.object = tb.limma, contrast.subset = 1)
+  up <- upset.plot(DEprot.analyses.object = tb.limma)
+  subset.up <- upset.plot(DEprot.analyses.object = tb.limma, contrast.subset = 1)
 
   expect_s4_class(up, "DEprot.upset")
   expect_s4_class(subset.up, "DEprot.upset")
@@ -474,7 +474,7 @@ test_that("the upset plot is generated and the contrasts can be subset", {
 test_that("the sorting options are honoured", {
   for (int in c("cardinality", "degree")) {
     for (sets in list("descending", "ascending", FALSE)) {
-      up <- suppressWarnings(plot.upset(DEprot.analyses.object = tb.limma,
+      up <- suppressWarnings(upset.plot(DEprot.analyses.object = tb.limma,
                                         sort.intersections = int,
                                         sort.sets = sets))
       expect_s4_class(up, "DEprot.upset")
@@ -484,7 +484,7 @@ test_that("the sorting options are honoured", {
 
 
 test_that("the aesthetics and the thresholds are honoured", {
-  up <- plot.upset(DEprot.analyses.object = tb.limma,
+  up <- upset.plot(DEprot.analyses.object = tb.limma,
                    title = "custom title",
                    subtitle = "custom subtitle",
                    intersection.bar.color = "steelblue",
@@ -496,15 +496,15 @@ test_that("the aesthetics and the thresholds are honoured", {
 
   expect_s4_class(up, "DEprot.upset")
 
-  uncorrected <- plot.upset(DEprot.analyses.object = tb.limma, use.uncorrected.pvalue = TRUE)
+  uncorrected <- upset.plot(DEprot.analyses.object = tb.limma, use.uncorrected.pvalue = TRUE)
   expect_s4_class(uncorrected, "DEprot.upset")
 })
 
 
 test_that("wrong inputs are rejected", {
-  expect_error(plot.upset(DEprot.analyses.object = tb.dpo.imp))
-  expect_error(plot.upset(DEprot.analyses.object = DEprot::sample.config))
-  expect_error(plot.upset(DEprot.analyses.object = tb.limma, contrast.subset = 100))
+  expect_error(upset.plot(DEprot.analyses.object = tb.dpo.imp))
+  expect_error(upset.plot(DEprot.analyses.object = DEprot::sample.config))
+  expect_error(upset.plot(DEprot.analyses.object = tb.limma, contrast.subset = 100))
 })
 
 
@@ -512,7 +512,7 @@ test_that("wrong inputs are rejected", {
 ##############################    remove.undetected.proteins    ##########################
 
 test_that("the proteins detected in too few samples are removed", {
-  ## a real object is used: 'filter.proteins' rebuilds the boxplots stored in the object,
+  ## a real object is used: 'proteins.filter' rebuilds the boxplots stored in the object,
   ## which a synthetic object assembled by hand does not carry
   dpo <- tb.dpo.norm
 

@@ -99,7 +99,7 @@ Rousseeuw P.J. (1987). Silhouettes: a graphical aid to the interpretation and va
 Schubert E. & Rousseeuw P.J. (2021). Fast and eager k-medoids clustering: O(k) runtime improvement of the PAM, CLARA, and CLARANS algorithms. \emph{Information Systems}, \strong{101}, 101804. \doi{10.1016/j.is.2021.101804}
 }
 \seealso{
-\code{\link{rank.timecourse}}, \code{\link{get.timecourse.results}}, \code{\link{plot.timecourse.protein}}, \code{\link{plot.timecourse.profiles}}
+\code{\link{rank.timecourse}}, \code{\link{get.timecourse.results}}, \code{\link{timecourse.protein.plot}}, \code{\link{timecourse.profiles.plot}}
 }
 \author{
 Sebastian Gregoricchio

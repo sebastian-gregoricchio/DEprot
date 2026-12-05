@@ -54,7 +54,7 @@ An object of class \code{DEprot.enrichResult}.
 Performs a Gene Set Enrichment Analysis (GSEA) or an OverRepresentation Analysis (ORA) on the results of a sPLS-DA. The GSEA is run on the complete ranking of the companion non-sparse model, the ORA on the proteins retained by the sparse one, using as background all the proteins that entered the model.
 }
 \details{
-The object returned is a \code{DEprot.enrichResult}, the same class produced by \link{geneset.enrichment}, so the results of a sPLS-DA and those of a differential analysis can be handled by the same downstream functions (\link{NES.plot}, \link{plot.GSEA}, \link{simplify.enrichment}, \link{combine.enrichments}, \link{divergent.enrichment}).
+The object returned is a \code{DEprot.enrichResult}, the same class produced by \link{geneset.enrichment}, so the results of a sPLS-DA and those of a differential analysis can be handled by the same downstream functions (\link{NES.plot}, \link{GSEA.plot}, \link{simplify.enrichment}, \link{combine.enrichments}, \link{divergent.enrichment}).
 
 The background of the ORA is the list of the proteins that entered the model, which is the only sensible universe here: a protein that was never quantified had no chance of being selected.
 }

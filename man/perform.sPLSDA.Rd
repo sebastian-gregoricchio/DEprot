@@ -87,7 +87,7 @@ splsda.tuned <- perform.sPLSDA(DEprot.object = DEprot::test.toolbox$dpo.imp,
 
 }
 \seealso{
-\link{plot.sPLSDA.scatter}, \link{plot.sPLSDA.loadings}, \link{get.sPLSDA.proteins}, \link{sPLSDA.enrichment}, \link{perform.PCA}
+\link{sPLSDA.scatter.plot}, \link{sPLSDA.loadings.plot}, \link{get.sPLSDA.proteins}, \link{sPLSDA.enrichment}, \link{perform.PCA}
 }
 \author{
 Sebastian Gregoricchio

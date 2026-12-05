@@ -1,5 +1,5 @@
 ## ----------------------------------------------------------------------------------------
-##  filter.samples(): the engine dispatch and the parameter recovery
+##  samples.filter(): the engine dispatch and the parameter recovery
 ##  'test-filter.samples.R' covers the subsetting and the re-derivation of the counts. What
 ##  is left uncovered is the differential re-run: the function has to work out WHICH engine
 ##  produced the original analyses and to recover its arguments from the parameter slot,
@@ -25,7 +25,7 @@ analyses.with <-
 filter.most <-
   function(object = tb.limma, ...) {
     suppressWarnings(suppressMessages(
-      filter.samples(DEprot.object = object,
+      samples.filter(DEprot.object = object,
                      samples = keep.most,
                      mode = "keep",
                      verbose = FALSE,
@@ -61,7 +61,7 @@ test_that("'wilcoxon' selects the t-test engine and passes the test down", {
 
   out <- filter.most(diff.method = "wilcoxon")
 
-  ## the engine is 'diff.analyses', the test it runs is the Wilcoxon one
+  ## the engine is 'run.diff.analyses', the test it runs is the Wilcoxon one
   expect_equal(tolower(out@differential.analyses.params$stat.test), "wilcoxon")
 })
 
@@ -80,7 +80,7 @@ test_that("a legacy object without a recorded engine falls back on the t-test", 
   legacy <- analyses.with(stat.test = NULL)
 
   expect_warning(suppressMessages(
-    filter.samples(DEprot.object = legacy, samples = keep.most, mode = "keep", verbose = FALSE)))
+    samples.filter(DEprot.object = legacy, samples = keep.most, mode = "keep", verbose = FALSE)))
 
   out <- filter.most(object = legacy)
   expect_s4_class(out, "DEprot.analyses")
@@ -88,7 +88,7 @@ test_that("a legacy object without a recorded engine falls back on the t-test", 
 
 
 test_that("an unknown engine is rejected before anything is recomputed", {
-  expect_error(filter.samples(DEprot.object = tb.limma,
+  expect_error(samples.filter(DEprot.object = tb.limma,
                               samples = keep.most,
                               mode = "keep",
                               diff.method = "not.an.engine",
@@ -129,7 +129,7 @@ test_that("a paired analysis without a recoverable replicate column is refused",
   orphan@metadata$replicate <- NULL
 
   expect_error(suppressMessages(
-    filter.samples(DEprot.object = orphan, samples = keep.most, mode = "keep", verbose = FALSE)))
+    samples.filter(DEprot.object = orphan, samples = keep.most, mode = "keep", verbose = FALSE)))
 })
 
 
@@ -189,7 +189,7 @@ test_that("a contrast whose groups are too small is dropped with a warning", {
             meta$column.id[as.character(meta$condition) != first.group])
 
   expect_warning(suppressMessages(
-    filter.samples(DEprot.object = tb.limma,
+    samples.filter(DEprot.object = tb.limma,
                    samples = keep,
                    mode = "keep",
                    min.samples.per.group = 2,
@@ -205,7 +205,7 @@ test_that("an object left without any usable contrast returns a plain DEprot obj
                         function(x) {x[1]}))
 
   out <- suppressWarnings(suppressMessages(
-    filter.samples(DEprot.object = tb.limma,
+    samples.filter(DEprot.object = tb.limma,
                    samples = keep,
                    mode = "keep",
                    min.samples.per.group = 2,
@@ -219,7 +219,7 @@ test_that("an object left without any usable contrast returns a plain DEprot obj
 test_that("'min.samples.per.group' drives how many contrasts survive", {
   permissive <- filter.most(min.samples.per.group = 2)
   strict <- suppressWarnings(suppressMessages(
-    filter.samples(DEprot.object = tb.limma,
+    samples.filter(DEprot.object = tb.limma,
                    samples = keep.most,
                    mode = "keep",
                    min.samples.per.group = 4,
@@ -237,11 +237,11 @@ test_that("'min.samples.per.group' drives how many contrasts survive", {
 
 test_that("the steps of the rebuild are reported when verbose", {
   expect_message(suppressWarnings(
-    filter.samples(DEprot.object = tb.limma,
+    samples.filter(DEprot.object = tb.limma,
                    samples = keep.most,
                    mode = "keep",
                    verbose = TRUE)),
-    "filter.samples")
+    "samples.filter")
 })
 
 

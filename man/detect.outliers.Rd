@@ -69,7 +69,7 @@ quality metrics are combined: (i) the median correlation of each sample against 
 the replicates of its own group), (ii) a robust squared Mahalanobis distance computed in the space of the
 first principal components, and (iii) the fraction of missing values. Each metric is compared to its own
 threshold and a sample is called an outlier when at least \code{min.flags} metrics are triggered.
-The vector of flagged samples can be passed directly to \link{filter.samples}.
+The vector of flagged samples can be passed directly to \link{samples.filter}.
 }
 \details{
 The three metrics are deliberately independent: the correlation captures samples whose global

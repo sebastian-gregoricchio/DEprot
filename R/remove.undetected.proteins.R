@@ -87,7 +87,7 @@ remove.undetected.proteins =
     if (TRUE %in% (n.present.values < min.n.samples)) {
       prot.ids.to.remove = names(n.present.values[n.present.values < min.n.samples])
       message(paste0("These proteins (n=", length(unique(prot.ids.to.remove)),") will be removed:\n", paste0(unique(prot.ids.to.remove), collapse = ", ")))
-      return(DEprot::filter.proteins(DEprot.object = DEprot.object, proteins = unique(prot.ids.to.remove), mode = "remove"))
+      return(DEprot::proteins.filter(DEprot.object = DEprot.object, proteins = unique(prot.ids.to.remove), mode = "remove"))
     } else {
       return(DEprot.object)
     }

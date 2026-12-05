@@ -146,7 +146,7 @@ randomize.missing.values =
                                               seed = seed)
 
     DEprot.object@boxplot.random =
-      DEprot::plot.counts(DEprot.object = DEprot.object,
+      DEprot::counts.plot(DEprot.object = DEprot.object,
                           which.data = "randomized",
                           violin.color = "gold2") +
       ggtitle(label = "**Randomized**",

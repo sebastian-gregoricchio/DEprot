@@ -1,0 +1,138 @@
+---
+title: "DEprot: quick start"
+author: "Sebastian Gregoricchio"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{DEprot: quick start}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE,
+                      comment = "#>",
+                      message = FALSE,
+                      warning = FALSE,
+                      fig.align = "center",
+                      fig.width = 6,
+                      fig.height = 4,
+                      dpi = 72)
+```
+
+`DEprot` (*D*ifferential *E*xpression *prot*eomics) covers the analyses of label-free quantitation (LFQ) proteomics data: normalization, imputation of the missing values, quality controls and differential analyses.
+
+This vignette goes through the main steps of a standard analysis on the dataset included in the package. Every step has many more options than the ones shown here. They are described in the complete documentation, available on the package website:
+
+* [Overview](https://sebastian-gregoricchio.github.io/DEprot/docs/articles/DEprot.overview.vignette.html): all the functions of the package, including batch correction, missingness diagnostics, comparison of the imputation methods, PCoA, sPLS-DA, geneset enrichment, power estimation and the export of the results;
+* [Time course](https://sebastian-gregoricchio.github.io/DEprot/docs/articles/DEprot.timecourse.vignette.html): analyses of experiments with several time points.
+
+If you use `DEprot` in your work please cite the article reported by `citation("DEprot")`.
+
+```{r libraries}
+library(DEprot)
+```
+
+
+## Load the data
+A `DEprot` object needs two tables:
+
+* the *counts*: a matrix with the samples as columns and the proteins as rows, containing LFQ values (linear or log-transformed);
+* the *metadata*: a data.frame with one row per sample and a `column.id` column matching the column names of the counts. Any other column (condition, replicate, batch, etc.) can be used later on to group the samples.
+
+The dataset included in `DEprot` contains 12 samples of a breast cancer cell line, cultured in full media (FBS) or in hormone-deprived media and then treated for 6 hours with either DMSO or estradiol (E2). The counts are log~2~(LFQ) values, not imputed.
+
+```{r load_data}
+data("sample.config", package = "DEprot")
+data("unimputed.counts", package = "DEprot")
+
+head(sample.config)
+
+dpo <- load.counts2(counts = unimputed.counts,
+                    metadata = sample.config,
+                    log.base = 2,
+                    data.type = "raw")
+dpo
+```
+
+>The output of DIA-NN, Spectronaut, FragPipe and MaxQuant can be loaded directly with `import.external()`.
+
+
+## Normalization
+```{r normalization}
+dpo <- normalize.counts(DEprot.object = dpo,
+                        NRI.RI.ratio.threshold = 0.5,
+                        balancing.function = "median")
+```
+
+The `boxplot.norm` slot shows the distribution of the normalized values of each sample.
+
+```{r normalization_boxplot, fig.width = 7}
+dpo@boxplot.norm
+```
+
+
+## Imputation
+The missing values can be imputed by `impute.counts()` with several methods (missForest, kNN, LLS, SVD, BPCA, etc.). The imputation of the whole dataset takes several minutes, therefore here we load the object already imputed and included in the package.
+
+```{r imputation, eval = FALSE}
+dpo <- impute.counts(DEprot.object = dpo,
+                     method = "missForest",
+                     which.data = "normalized",
+                     missForest.max.iterations = 100,
+                     seed = 1234)
+```
+
+```{r load_imputed}
+data("dpo.imputed.counts", package = "DEprot")
+dpo <- dpo.imputed.counts
+```
+
+
+## Sample similarity
+```{r pca}
+PCA <- perform.PCA(DEprot.object = dpo,
+                   which.data = "imputed")
+
+PC.scatter.plot(DEprot.PCA.object = PCA,
+                PC.x = 1,
+                PC.y = 2,
+                color.column = "condition",
+                shape.column = "replicate")
+```
+
+
+## Differential analyses
+Each contrast is defined by a vector of three elements: the metadata column, the group of interest and the reference group. Here the E2-treated samples are compared to the DMSO-treated ones with `limma`, including the replicate in the model.
+
+```{r diff_analyses}
+dpo_analyses <- run.diff.analyses.limma(DEprot.object = dpo,
+                                        contrast.list = list(c("condition", "6h.10nM.E2", "6h.DMSO")),
+                                        include.rep.model = TRUE,
+                                        replicate.column = "replicate",
+                                        linear.FC.th = 2,
+                                        padj.th = 0.05,
+                                        which.data = "imputed")
+dpo_analyses
+```
+
+```{r volcano}
+volcano.plot(DEprot.analyses.object = dpo_analyses,
+             contrast = 1,
+             label.top.n = 10)
+```
+
+The table with the results of a contrast can be extracted with `get.results()`.
+
+```{r results}
+results <- get.results(DEprot.analyses.object = dpo_analyses,
+                       contrast = 1)
+head(results)
+```
+
+The same analyses can be performed with `run.diff.analyses()` (t-test or Wilcoxon test), `run.diff.analyses.proDA()` (no imputation needed) and `run.diff.analyses.prolfqua()`. The complete list of functions, with examples, is available in the [reference page](https://sebastian-gregoricchio.github.io/DEprot/docs/reference/index.html) of the website.
+
+
+## Session info
+```{r session_info}
+sessionInfo()
+```

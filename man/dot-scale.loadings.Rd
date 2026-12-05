@@ -30,6 +30,6 @@ A list with the elements \code{loadings} (the full, scaled and ranked table),
 \description{
 Internal. Ranks the variables by their euclidean distance from the origin in the selected
 2D plane and rescales them so that the arrows fit visually within the range of the sample scores.
-Shared by \link{plot.PC.biplot} and \link{plot.PCoA.biplot}.
+Shared by \link{PC.biplot.plot} and \link{PCoA.biplot.plot}.
 }
 \keyword{internal}

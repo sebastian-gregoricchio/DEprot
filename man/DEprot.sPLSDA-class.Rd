@@ -40,7 +40,7 @@ DEprot.sPLSDA class
 
 \item{\code{performance}}{list with the cross-validated error rates, the selection frequencies across the folds and the AUC; \code{NULL} when \code{validate = FALSE}. Class: \code{"ANY"}.}
 
-\item{\code{cumulative.plot}}{ggplot object corresponding to the output of \link{plot.sPLSDA.cumulative} for this object. Class: \code{"ANY"}.}
+\item{\code{cumulative.plot}}{ggplot object corresponding to the output of \link{sPLSDA.cumulative.plot} for this object. Class: \code{"ANY"}.}
 
 \item{\code{scatter.plot.123}}{patchwork object combining the comp1-vs-comp2 and comp3-vs-comp2 scatters. Class: \code{"ANY"}.}
 

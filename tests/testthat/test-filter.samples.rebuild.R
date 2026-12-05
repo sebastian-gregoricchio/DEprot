@@ -1,5 +1,5 @@
 ## ----------------------------------------------------------------------------------------
-##  filter.samples(): the rebuild path
+##  samples.filter(): the rebuild path
 ##  The function restarts from the lowest counts table it can faithfully re-derive and then
 ##  replays every step recorded in the object. Which branch is taken depends on WHICH tables
 ##  the object still carries and on HOW each step was parameterized, so the objects are
@@ -12,7 +12,7 @@ half.samples <- utils::head(tb.dpo.imp@metadata$column.id, 8)
 filter.half <-
   function(object, ...) {
     suppressWarnings(suppressMessages(
-      filter.samples(DEprot.object = object,
+      samples.filter(DEprot.object = object,
                      samples = half.samples,
                      mode = "keep",
                      verbose = FALSE,
@@ -41,7 +41,7 @@ test_that("without the raw counts the normalization cannot be re-derived", {
   no.raw@raw.counts <- NULL
 
   expect_warning(suppressMessages(
-    filter.samples(DEprot.object = no.raw, samples = half.samples, mode = "keep", verbose = FALSE)),
+    samples.filter(DEprot.object = no.raw, samples = half.samples, mode = "keep", verbose = FALSE)),
     "cannot be re-derived")
 
   out <- filter.half(no.raw)
@@ -57,7 +57,7 @@ test_that("the randomized counts are used when nothing below them is available",
   from.random@norm.counts <- NULL
 
   expect_warning(suppressMessages(
-    filter.samples(DEprot.object = from.random, samples = half.samples, mode = "keep", verbose = FALSE)),
+    samples.filter(DEprot.object = from.random, samples = half.samples, mode = "keep", verbose = FALSE)),
     "cannot be re-derived")
 
   out <- filter.half(from.random)
@@ -213,7 +213,7 @@ test_that("an imputation flagged without parameters is refused", {
   broken@imputation.method <- list(seed = 1)
 
   expect_error(suppressWarnings(suppressMessages(
-    filter.samples(DEprot.object = broken, samples = half.samples, mode = "keep", verbose = FALSE))))
+    samples.filter(DEprot.object = broken, samples = half.samples, mode = "keep", verbose = FALSE))))
 })
 
 
@@ -239,7 +239,7 @@ test_that("a randomization whose group column is gone is refused", {
   orphan@metadata$combined.id <- NULL
 
   expect_error(suppressWarnings(suppressMessages(
-    filter.samples(DEprot.object = orphan, samples = half.samples, mode = "keep", verbose = FALSE))))
+    samples.filter(DEprot.object = orphan, samples = half.samples, mode = "keep", verbose = FALSE))))
 })
 
 
@@ -248,7 +248,7 @@ test_that("a randomization flagged without parameters is refused", {
   broken@randomization.method <- "not a list of parameters"
 
   expect_error(suppressWarnings(suppressMessages(
-    filter.samples(DEprot.object = broken, samples = half.samples, mode = "keep", verbose = FALSE))))
+    samples.filter(DEprot.object = broken, samples = half.samples, mode = "keep", verbose = FALSE))))
 })
 
 
@@ -291,7 +291,7 @@ test_that("a batch left with a single sample is dropped instead of breaking the 
             harm@metadata$column.id[harm@metadata$batch == "B"][1])
 
   out <- suppressWarnings(suppressMessages(
-    filter.samples(DEprot.object = harm, samples = keep, mode = "keep", verbose = FALSE)))
+    samples.filter(DEprot.object = harm, samples = keep, mode = "keep", verbose = FALSE)))
 
   expect_s4_class(out, "DEprot")
   expect_true(out@normalized)
@@ -313,7 +313,7 @@ test_that("a batch column that cannot be determined is reported", {
   harm@metadata$batch <- NULL
 
   expect_error(suppressWarnings(suppressMessages(
-    filter.samples(DEprot.object = harm, samples = half.samples, mode = "keep", verbose = FALSE))))
+    samples.filter(DEprot.object = harm, samples = half.samples, mode = "keep", verbose = FALSE))))
 })
 
 
@@ -328,7 +328,7 @@ test_that("the batch column provided by the user overrides the stored one", {
   expect_s4_class(out, "DEprot")
 
   expect_error(suppressWarnings(suppressMessages(
-    filter.samples(DEprot.object = harm,
+    samples.filter(DEprot.object = harm,
                    samples = half.samples,
                    mode = "keep",
                    batch.column = "not.a.column",
@@ -354,7 +354,7 @@ test_that("a prolfqua analysis is recomputed with its own strategy", {
          robust.scaling = TRUE))
 
   out <- suppressWarnings(suppressMessages(
-    filter.samples(DEprot.object = object,
+    samples.filter(DEprot.object = object,
                    samples = utils::head(object@metadata$column.id, -1),
                    mode = "keep",
                    verbose = FALSE)))
@@ -374,7 +374,7 @@ test_that("the moderated variance of prolfqua is recovered from the object", {
   ## existing contrast instead of taking the model and the contrast definition, hence the
   ## call should read ContrastsModerated$new(Contrasts$new(mod, Contr)). Remove this skip
   ## once the constructor is corrected, so that the branch is actually tested.
-  skip("the moderated branch of 'diff.analyses.prolfqua' is broken against the installed prolfqua")
+  skip("the moderated branch of 'run.diff.analyses.prolfqua' is broken against the installed prolfqua")
 
   object <- tb.limma
   object@differential.analyses.params <- utils::modifyList(
@@ -385,7 +385,7 @@ test_that("the moderated variance of prolfqua is recovered from the object", {
          robust.scaling = TRUE))
 
   out <- suppressWarnings(suppressMessages(
-    filter.samples(DEprot.object = object,
+    samples.filter(DEprot.object = object,
                    samples = utils::head(object@metadata$column.id, -1),
                    mode = "keep",
                    verbose = FALSE)))
@@ -409,7 +409,7 @@ test_that("a proDA analysis is recomputed on the censored counts", {
          moderate.variance = TRUE))
 
   out <- suppressWarnings(suppressMessages(
-    filter.samples(DEprot.object = object,
+    samples.filter(DEprot.object = object,
                    samples = utils::head(object@metadata$column.id, -1),
                    mode = "keep",
                    verbose = FALSE)))

@@ -279,19 +279,19 @@ test_that("objects predating the slot are handled as objects without annotation"
 # Propagation of the annotation
 # ---------------------------------------------------------------------
 
-test_that("filter.proteins keeps the annotation aligned to the counts (keep)", {
+test_that("proteins.filter keeps the annotation aligned to the counts (keep)", {
   res <- add.protein.info(dpo, info.1col)
   kept <- prot.ids[1:10]
-  res <- filter.proteins(res, proteins = kept, mode = "keep")
+  res <- proteins.filter(res, proteins = kept, mode = "keep")
   expect_equal(rownames(res@protein.info), rownames(res@imputed.counts))
   expect_equal(rownames(res@protein.info), kept)
 })
 
 
-test_that("filter.proteins keeps the annotation aligned to the counts (remove)", {
+test_that("proteins.filter keeps the annotation aligned to the counts (remove)", {
   res <- add.protein.info(dpo, info.1col)
   removed <- prot.ids[1:10]
-  res <- filter.proteins(res, proteins = removed, mode = "remove")
+  res <- proteins.filter(res, proteins = removed, mode = "remove")
   expect_equal(rownames(res@protein.info), rownames(res@imputed.counts))
   expect_false(any(removed %in% rownames(res@protein.info)))
 })
@@ -306,11 +306,11 @@ test_that("remove.undetected.proteins keeps the annotation aligned to the counts
 
 test_that("the annotation survives the differential analyses", {
   res <- add.protein.info(dpo, info.1col)
-  res <- diff.analyses.limma(DEprot.object = res,
-                             contrast.list = list(c("condition", "FBS", "6h.DMSO")),
-                             include.rep.model = TRUE,
-                             replicate.column = "replicate",
-                             linear.FC.th = 1.2)
+  res <- run.diff.analyses.limma(DEprot.object = res,
+                                 contrast.list = list(c("condition", "FBS", "6h.DMSO")),
+                                 include.rep.model = TRUE,
+                                 replicate.column = "replicate",
+                                 linear.FC.th = 1.2)
   expect_s4_class(res, "DEprot.analyses")
   expect_equal(rownames(res@protein.info), prot.ids)
 })

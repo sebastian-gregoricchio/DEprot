@@ -85,9 +85,9 @@ session and the versions of the packages used to generate the report.
 The function writes a parameterised R Markdown document to a temporary file
 and renders it with \code{rmarkdown::render()}; all plots are produced with
 the native DEprot plotting functions (\code{\link{perform.PCA}},
-\code{\link{plot.PC.scatter.123}}, \code{\link{plot.PC.cumulative}},
-\code{\link{plot.correlation.heatmap}}, \code{\link{plot.volcano}} and
-\code{\link{plot.MA}}) or the plots already stored inside the object.
+\code{\link{PC.scatter.123.plot}}, \code{\link{PC.cumulative.plot}},
+\code{\link{correlation.heatmap.plot}}, \code{\link{volcano.plot}} and
+\code{\link{MA.plot}}) or the plots already stored inside the object.
 }
 \examples{
 \dontrun{

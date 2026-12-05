@@ -129,7 +129,7 @@ reapply.thresholds =
 
       ## replot volcano
       DEprot.analyses.object@analyses.result.list[[i]]$volcano =
-        DEprot::plot.volcano(DEprot.analyses.object = DEprot.analyses.object,
+        DEprot::volcano.plot(DEprot.analyses.object = DEprot.analyses.object,
                              contrast = i,
                              up.color = up.color,
                              down.color = down.color,
@@ -139,7 +139,7 @@ reapply.thresholds =
 
       ## replot MA
       DEprot.analyses.object@analyses.result.list[[i]]$MA.plot =
-        DEprot::plot.MA(DEprot.analyses.object = DEprot.analyses.object,
+        DEprot::MA.plot(DEprot.analyses.object = DEprot.analyses.object,
                         contrast = i,
                         up.color = up.color,
                         down.color = down.color)

@@ -380,3 +380,40 @@
     return(alpha.scale)
 
   } # END .scale.alpha.padj
+
+
+
+
+# ----------------------------------------------------------------------------------------
+
+## keeps track of whether the message about the missing aPEAR was already shown
+.aPEAR.env = new.env(parent = emptyenv())
+.aPEAR.env$warned = FALSE
+
+
+#' @title .aPEAR.try
+#'
+#' @description Internal. Runs a call to the optional package \code{aPEAR} (archived on CRAN, listed in \code{Suggests}). When \code{aPEAR} is not installed the call is not evaluated and \code{NULL} is returned, so the pathway networks are skipped without stopping the analyses. A message reporting how to install \code{aPEAR} from the CRAN archive is printed once per session. Errors thrown by \code{aPEAR} itself are also turned into \code{NULL}.
+#'
+#' @param expr A call to an \code{aPEAR} function, e.g. \code{aPEAR::enrichmentNetwork(...)}. It is evaluated only if \code{aPEAR} is available.
+#'
+#' @return The value of \code{expr}, or \code{NULL} if \code{aPEAR} is not installed or the call fails.
+#'
+#' @author Sebastian Gregoricchio
+#'
+#' @keywords internal
+
+.aPEAR.try =
+  function(expr) {
+    if (!requireNamespace("aPEAR", quietly = TRUE)) {
+      if (!isTRUE(.aPEAR.env$warned)) {
+        message("The package 'aPEAR' is not installed: the pathway networks will not be computed.\n",
+                "'aPEAR' is archived on CRAN, it can be installed from the CRAN archive with:\n",
+                "  install.packages(\"https://cran.r-project.org/src/contrib/Archive/aPEAR/aPEAR_1.0.0.tar.gz\", repos = NULL, type = \"source\")")
+        .aPEAR.env$warned = TRUE
+      }
+      return(NULL)
+    }
+
+    tryCatch(expr, error = function(e) {return(NULL)})
+  } # END .aPEAR.try

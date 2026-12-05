@@ -53,7 +53,7 @@ test.dpo.raw = DEprot::remove.undetected.proteins(test.dpo.raw, which.data = "ra
 test.dpo.norm = DEprot::normalize.counts(test.dpo.raw)
 test.dpo.random = DEprot::randomize.missing.values(test.dpo.norm, group.column = "combined.id", percentage.missing = 75)
 test.dpo.imp.miss = DEprot::impute.counts(test.dpo.random)
-test.diff.exp.limma = DEprot::diff.analyses.limma(DEprot.object = test.dpo.imp.miss,
+test.diff.exp.limma = DEprot::run.diff.analyses.limma(DEprot.object = test.dpo.imp.miss,
                                                   contrast.list = list(c("condition", "FBS", "6h.DMSO"),
                                                                        c("condition", "6h.10nM.E2", "6h.DMSO")),
                                                   include.rep.model = TRUE,
@@ -96,6 +96,14 @@ test.toolbox = list(unimputed.lfq = test.unimputed.lfq,
                     geneset = test.geneset,
                     gsea.results = test.gsea.results,
                     ora.results = test.ora.results)
+
+
+################################################################################
+# Slim the objects: the plots keep the environment of the function that built them,
+# hence the whole analysis (see slim.datasets.R). The plots themselves do not change.
+source("inst/scripts/slim.datasets.R")
+dpo.imputed.counts = slim.objects(dpo.imputed.counts)
+test.toolbox = slim.objects(test.toolbox)
 
 
 ################################################################################

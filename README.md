@@ -9,7 +9,7 @@
 ![visits](https://badges.pufler.dev/visits/sebastian-gregoricchio/DEprot) -->
 <!---![downloads](https://img.shields.io/github/downloads/sebastian-gregoricchio/DEprot/total.svg)--->
 
-# DEprot [<img src="https://sebastian-gregoricchio.github.io/DEprot/DEprot_logo.png" align="right" height = 150/>](https://sebastian-gregoricchio.github.io/DEprot)
+# DEprot [<img src="https://sebastian-gregoricchio.github.io/DEprot/DEprot_logo.png" alt="DEprot logo" align="right" width="131"/>](https://sebastian-gregoricchio.github.io/DEprot)
 
 R package to impute, normalize and perform differential analyses on proteomics data (LFQ-based)
 
@@ -17,7 +17,7 @@ R package to impute, normalize and perform differential analyses on proteomics d
 ## Introduction
 The concept behind `DEprot` (Differential Expression proteomics) is to provide a toolkit that allows for the normalization, imputation and analyses of the differential protein expression in proteomics data. The data are assumed to be LFQ (label-free quantitation) values.
 
-[<img src="https://github.com/sebastian-gregoricchio/DEprot/blob/main/resources/DEprot_workflow.png" align="center" height=400 class="center"/>](https://sebastian-gregoricchio.github.io/DEprot)
+[<img src="https://github.com/sebastian-gregoricchio/DEprot/blob/main/resources/DEprot_workflow.png" alt="DEprot workflow" align="center" height=400 class="center"/>](https://sebastian-gregoricchio.github.io/DEprot)
 
 
 ### Citation
@@ -59,19 +59,16 @@ remotes::install_github("sebastian-gregoricchio/DEprot",
 
 ### Possible installation issues
 #### External dependencies
-The package [`aPEAR`](https://github.com/kerseviciute/aPEAR) ([Kerseviciute & Gordevicius, Bioinformatics 2023](https://doi.org/10.1093/bioinformatics/btad672)) is required for the ORA/GSEA analyses. However, recently, it is has been removed from the CRAN, but it can be installed using:
+The package [`aPEAR`](https://gitlab.com/vugene/aPEAR) ([Kerseviciute & Gordevicius, Bioinformatics 2023](https://doi.org/10.1093/bioinformatics/btad672)) is optional: if installed, it is used to compute the pathway networks of the ORA/GSEA analyses. It has been archived on CRAN, but it can be installed from the CRAN archive:
 
 ```r
-remotes::install_github("sebastian-gregoricchio/aPEAR",
-                        build_manual = FALSE,
-                        build_vignettes = FALSE)
+install.packages("https://cran.r-project.org/src/contrib/Archive/aPEAR/aPEAR_1.0.0.tar.gz",
+                 repos = NULL, type = "source")
 ```
 
-Another package possibly required, is [`prolfqua`](https://github.com/fgcz/prolfqua):
+Another package possibly required, is [`prolfqua`](https://bioconductor.org/packages/prolfqua/), available on Bioconductor:
 ```r
-remotes::install_github("fgcz/prolfqua",
-                        build_manual = FALSE,
-                        build_vignettes = FALSE)
+BiocManager::install("prolfqua")
 ```
 
 Another package that might not be updated to the last version (>= 1.3.6) is [`ComplexUpset`](https://CRAN.R-project.org/package=ComplexUpset):
@@ -81,7 +78,6 @@ remotes::install_github("krassowski/complex-upset",
                         build_vignettes = FALSE)
 ```
 
->**NOTE**: at everyload `DEprot` will attempt to check for updated versions of the package and will print a message if a new version is available (requires internet connection). To disable this option is sufficent to set `options(DEprot.update_check = FALSE)`.
 
 
 
@@ -116,10 +112,11 @@ if (!require("DEprot", quietly = TRUE)) {
 With the package there are available:
 
 * [web-manual](https://sebastian-gregoricchio.github.io/DEprot/docs/reference/index.html): technical manual of each function;
-* [overview vignette](https://sebastian-gregoricchio.github.io/DEprot/doc/DEprot.overview.vignette.html): presents most of the tools and analyses workflow;
-* [time-course vignette](https://sebastian-gregoricchio.github.io/DEprot/doc/DEprot.timecourse.vignette.html): shows how to perform time-course analyses within `DEprot` using splines modelling.
+* [quick start](https://sebastian-gregoricchio.github.io/DEprot/docs/articles/DEprot.html): the main steps of a standard analysis;
+* [overview vignette](https://sebastian-gregoricchio.github.io/DEprot/docs/articles/DEprot.overview.vignette.html): presents most of the tools and analyses workflow;
+* [time-course vignette](https://sebastian-gregoricchio.github.io/DEprot/docs/articles/DEprot.timecourse.vignette.html): shows how to perform time-course analyses within `DEprot` using splines modelling.
 
-Note that the vignettes can be inspected on R as well by typing `browseVignettes("DEprot")`.
+Note that only the quick start is included in the package, and it can be inspected on R by typing `vignette("DEprot")`. The overview and time-course vignettes are available on the website only.
 
 Other examples of `DEprot` usage can be found on [Zenodo](https://doi.org/10.5281/zenodo.17472993).
 

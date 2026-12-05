@@ -22,6 +22,6 @@ DEprot.PCA class
 
 \item{\code{importance}}{statistical summary table for the PCA analyses per each PC. Class: \code{"ANY"}.}
 
-\item{\code{cumulative.PC.plot}}{ggplot object corresponding to out put of \code{plot.PC.cumulative} for this object. Class: \code{"ANY"}.}
+\item{\code{cumulative.PC.plot}}{ggplot object corresponding to out put of \code{PC.cumulative.plot} for this object. Class: \code{"ANY"}.}
 }}
 

@@ -3,27 +3,27 @@
 ## is raised and can be tested; it is suppressed everywhere else.
 
 dpo.ttest =
-  suppressWarnings(suppressMessages(diff.analyses(DEprot.object = DEprot::test.toolbox$dpo.imp,
-                                                  contrast.list = list(c("condition", "FBS", "6h.DMSO"),
+  suppressWarnings(suppressMessages(run.diff.analyses(DEprot.object = DEprot::test.toolbox$dpo.imp,
+                                                      contrast.list = list(c("condition", "FBS", "6h.DMSO"),
                                                                        c("condition", "6h.10nM.E2", "6h.DMSO")),
-                                                  linear.FC.th = 1.2)))
+                                                      linear.FC.th = 1.2)))
 
 
 dpo.paired =
-  suppressWarnings(suppressMessages(diff.analyses(DEprot.object = DEprot::test.toolbox$dpo.imp,
-                                                  contrast.list = list(c("condition", "FBS", "6h.DMSO")),
-                                                  paired.test = TRUE,
-                                                  replicate.column = "replicate",
-                                                  linear.FC.th = 1.2)))
+  suppressWarnings(suppressMessages(run.diff.analyses(DEprot.object = DEprot::test.toolbox$dpo.imp,
+                                                      contrast.list = list(c("condition", "FBS", "6h.DMSO")),
+                                                      paired.test = TRUE,
+                                                      replicate.column = "replicate",
+                                                      linear.FC.th = 1.2)))
 
 
 dpo.wilcox.paired =
-  suppressWarnings(suppressMessages(diff.analyses(DEprot.object = DEprot::test.toolbox$dpo.imp,
-                                                  contrast.list = list(c("condition", "FBS", "6h.DMSO")),
-                                                  stat.test = "wilcoxon",
-                                                  paired.test = TRUE,
-                                                  replicate.column = "replicate",
-                                                  linear.FC.th = 1.2)))
+  suppressWarnings(suppressMessages(run.diff.analyses(DEprot.object = DEprot::test.toolbox$dpo.imp,
+                                                      contrast.list = list(c("condition", "FBS", "6h.DMSO")),
+                                                      stat.test = "wilcoxon",
+                                                      paired.test = TRUE,
+                                                      replicate.column = "replicate",
+                                                      linear.FC.th = 1.2)))
 
 
 power.ttest = suppressWarnings(estimate.power(DEprot.analyses.object = dpo.ttest, contrast = 1))
@@ -371,10 +371,10 @@ test_that("the function runs on a proDA object and uses the detected sample size
   skip_if_not_installed("proDA")
 
   dpo.proDA =
-    suppressWarnings(suppressMessages(diff.analyses.proDA(DEprot.object = DEprot::test.toolbox$dpo.norm,
-                                                          contrast.list = list(c("condition", "FBS", "6h.DMSO")),
-                                                          check.missingness = FALSE,
-                                                          linear.FC.th = 1.2)))
+    suppressWarnings(suppressMessages(run.diff.analyses.proDA(DEprot.object = DEprot::test.toolbox$dpo.norm,
+                                                              contrast.list = list(c("condition", "FBS", "6h.DMSO")),
+                                                              check.missingness = FALSE,
+                                                              linear.FC.th = 1.2)))
 
   pwr = suppressWarnings(estimate.power(dpo.proDA, contrast = 1))
 

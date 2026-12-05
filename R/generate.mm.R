@@ -36,7 +36,7 @@
 #'        \item{\code{parameters}: }{data.frame collecting the parameters mentioned in the text}
 #'        \item{\code{full.text}: }{string combining text and reference list, as printed and as written in \code{output.file}}}
 #'
-#' @seealso \link{export.report}, \link{impute.counts}, \link{diff.analyses}, \link{geneset.enrichment}
+#' @seealso \link{export.report}, \link{impute.counts}, \link{run.diff.analyses}, \link{geneset.enrichment}
 #'
 #' @author Sebastian Gregoricchio
 #'

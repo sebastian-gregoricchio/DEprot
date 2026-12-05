@@ -52,6 +52,6 @@ A ggplot object.
 }
 \description{
 Internal. Builds the scatter plot of two ordination axes. This is the shared body of
-\link{plot.PC.scatter} and \link{plot.PCoA.scatter}.
+\link{PC.scatter.plot} and \link{PCoA.scatter.plot}.
 }
 \keyword{internal}

@@ -1,19 +1,21 @@
 Package: DEprot
 Type: Package
 Title: Differential Expression for (LFQ) Proteomics
-Version: 2.1.0
-Authors@R: person("Sebastian", "Gregoricchio", email = "s.regoricchio@nki.nl", role = c("aut", "cre"), comment = c(ORCID = "0000-0001-9209-5403"))
-Maintainer: Sebastian Gregoricchio <s.gregoricchio@nki.nl>
+Version: 3.0.0
+Authors@R: person("Sebastian", "Gregoricchio", email = "s.gregoricchio@nki.nl", role = c("aut", "cre"), comment = c(ORCID = "0000-0001-9209-5403"))
 Description:
   User-friendly wrapper for the analyses of LFQ-based proteomics. It includes several imputation methods,
   normalization of the data, differential analyses with 3 different methods and data visualization.
   It is possible also to perform geneset enrichment analyses (including geneset redundancy simplification),
   compare the different methods of imputation and compute the corresponding RMSE on custom datasets.
-License: GPL-3 + file LICENSE
+  The methods are described in Eickhoff et al. (2026) <doi:10.1093/nargab/lqag015>.
+  Pathway network plots need the optional package 'aPEAR' (Kerseviciute and Gordevicius, 2023),
+  which is archived on CRAN and can be installed from the CRAN archive
+  <https://cran.r-project.org/src/contrib/Archive/aPEAR/>.
+License: GPL-3
 Depends:
 	R (>= 4.0.3)
 Imports:
-	aPEAR (>= 1.0.0),
 	apcluster,
 	circlize,
 	cluster (>= 2.1.0),
@@ -21,7 +23,6 @@ Imports:
 	colorspace,
   ComplexHeatmap,
 	ComplexUpset,
-	curl,
 	data.table,
 	doParallel,
 	dplyr,
@@ -56,7 +57,6 @@ Imports:
 	plyr,
 	proDA,
 	progress,
-	prolfqua,
 	purrr,
 	RColorBrewer,
 	rmarkdown,
@@ -64,12 +64,13 @@ Imports:
 	splines,
 	stats,
 	reshape2,
-	rvcheck,
 	stringr,
 	VIM,
 	viridis,
 	utils
 Suggests:
+  aPEAR,
+  prolfqua,
   BiocManager,
   arrow,
   covr,
@@ -86,7 +87,6 @@ Suggests:
   qpdf,
   randomForest,
   remotes,
-  R.utils,
   S4Vectors,
   statmod,
   SummarizedExperiment,
@@ -94,10 +94,6 @@ Suggests:
   tidyr,
   withr
 biocViews:
-Remotes:
-  sebastian-gregoricchio/aPEAR,
-  fgcz/prolfqua,
-  cran/bayesbio
 Encoding: UTF-8
 LazyData: true
 LazyDataCompression: xz

@@ -15,13 +15,13 @@ test_that("class DEprot.PCA is working", {
 
 
 test_that("class DEprot.correlation is working", {
-  correlation = plot.correlation.heatmap(DEprot.object = DEprot::test.toolbox$dpo.imp)
+  correlation = correlation.heatmap.plot(DEprot.object = DEprot::test.toolbox$dpo.imp)
   expect_s4_class(correlation, "DEprot.correlation")
 })
 
 
 test_that("class DEprot.upset is working", {
-  upset = plot.upset(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma)
+  upset = upset.plot(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma)
   expect_s4_class(upset, "DEprot.upset")
 })
 

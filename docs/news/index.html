@@ -17,12 +17,15 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">DEprot</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.1.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">3.0.0</span>
       </span>
     </div>
 
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav"><li>
+  <a href="../articles/DEprot.html">Get started</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
 <li class="dropdown">
@@ -61,6 +64,34 @@
     </div>
 
     <div class="section level2">
+<h2 class="page-header" data-toc-text="3.0.0" id="deprot-v300---december-5th-2026">DEprot v3.0.0 - December 5<sup>th</sup> 2026<a class="anchor" aria-label="anchor" href="#deprot-v300---december-5th-2026"></a></h2>
+<p>Changes needed for the CRAN submission. <strong>This version breaks backward compatibility</strong>: several exported functions have been renamed.</p>
+<ul><li>the exported functions whose name started with <code>plot.</code>, <code>diff.</code>, <code>filter.</code> or <code>rename.</code> have been renamed. R takes them for S3 methods of <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>, <code><a href="https://rdrr.io/r/base/diff.html" class="external-link">diff()</a></code>, <code><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">dplyr::filter()</a></code> and <code><a href="https://dplyr.tidyverse.org/reference/rename.html" class="external-link">dplyr::rename()</a></code>, and <code>R CMD check</code> reports them because their arguments do not match those of the generics. The old names are no longer available:
+<ul><li>
+<code>plot.&lt;name&gt;()</code> is now <code>&lt;name&gt;.plot()</code>, e.g. <code>plot.volcano()</code> → <code><a href="../reference/volcano.plot.html">volcano.plot()</a></code>, <code>plot.PC.scatter.123()</code> → <code><a href="../reference/PC.scatter.123.plot.html">PC.scatter.123.plot()</a></code>, <code>plot.sPLSDA.auroc()</code> → <code><a href="../reference/sPLSDA.auroc.plot.html">sPLSDA.auroc.plot()</a></code>
+</li>
+<li>
+<code>diff.analyses()</code>, <code>diff.analyses.limma()</code>, <code>diff.analyses.proDA()</code> and <code>diff.analyses.prolfqua()</code> are now <code><a href="../reference/run.diff.analyses.html">run.diff.analyses()</a></code>, <code><a href="../reference/run.diff.analyses.limma.html">run.diff.analyses.limma()</a></code>, <code><a href="../reference/run.diff.analyses.proDA.html">run.diff.analyses.proDA()</a></code> and <code><a href="../reference/run.diff.analyses.prolfqua.html">run.diff.analyses.prolfqua()</a></code>
+</li>
+<li>
+<code>filter.proteins()</code> → <code><a href="../reference/proteins.filter.html">proteins.filter()</a></code>, <code>filter.samples()</code> → <code><a href="../reference/samples.filter.html">samples.filter()</a></code>, <code>rename.samples()</code> → <code><a href="../reference/samples.rename.html">samples.rename()</a></code>
+</li>
+</ul></li>
+<li>
+<code>aPEAR</code> moved from <code>Imports</code> to <code>Suggests</code>, since it has been archived on CRAN. When it is not installed the <code>pathway.network</code> slot of the enrichment results is <code>NULL</code>, and a message (once per session) reports how to install <code>aPEAR</code> from the CRAN archive</li>
+<li>removed the check for new versions at loading, CRAN does not allow internet access when a package is loaded. The <code>DEprot.update_check</code> option is gone, and <code>rvcheck</code>, <code>curl</code> and <code>R.utils</code> are no longer dependencies</li>
+<li>
+<code>prolfqua</code> moved from <code>Imports</code> to <code>Suggests</code>. It is now distributed by Bioconductor, but only for R &gt;= 4.6: <code><a href="../reference/run.diff.analyses.prolfqua.html">run.diff.analyses.prolfqua()</a></code> checks that it is installed and reports how to install it otherwise. The <code>Remotes</code> field has been removed from the DESCRIPTION</li>
+<li>
+<code>License</code> set to <code>GPL-3</code>; fixed the maintainer email in <code>Authors@R</code> and in the citation</li>
+<li>the citation file uses <code><a href="https://rdrr.io/r/utils/bibentry.html" class="external-link">bibentry()</a></code> and reports the DOI of the article (<a href="doi:10.1093/nargab/lqag015" class="uri">doi:10.1093/nargab/lqag015</a>)</li>
+<li>the overview and time course vignettes have been moved to <code>vignettes/articles/</code>: they are now articles of the website only, and are not included in the package anymore (they take about 10 minutes to build and are larger than the size allowed by CRAN). Their address on the website does not change</li>
+<li>added a short vignette (<code><a href="../articles/DEprot.html">vignette("DEprot")</a></code>) going through the main steps of an analysis. On the website it is the <em>Get started</em> page</li>
+<li>
+<code>test.toolbox</code>, <code>dpo.imputed.counts</code> and <code>rime.dpo</code> are smaller: the plots they contain kept the environment of the function that built them, hence the whole analysis. Once serialized, <code>test.toolbox</code> goes from 363 to 85 MB and loads in 1.5 instead of 10 seconds; the data and the plots are unchanged. The new <code>inst/scripts/slim.datasets.R</code> is used by <code>mydataset.R</code> before saving the datasets</li>
+</ul><p><br></p>
+</div>
+    <div class="section level2">
 <h2 class="page-header" data-toc-text="2.1.0" id="deprot-v210---september-18th-2026">DEprot <a href="https://github.com/sebastian-gregoricchio/DEprot/releases/tag/2.1.0" class="external-link">v2.1.0</a> - September 18<sup>th</sup> 2026<a class="anchor" aria-label="anchor" href="#deprot-v210---september-18th-2026"></a></h2>
 <ul><li>added <code>estimate.power</code> function to compute sample size and power estimation</li>
 <li>updated overview vignette, manual and tests accordingly</li>
@@ -84,8 +115,8 @@
 <li>added the <code>DEprot.sPLSDA</code> class, with its <code>show</code>, <code>summary</code> and <code>plot</code> methods</li>
 <li>added <code><a href="../reference/get.sPLSDA.results.html">get.sPLSDA.results()</a></code>, <code><a href="../reference/get.sPLSDA.proteins.html">get.sPLSDA.proteins()</a></code> and <code><a href="../reference/get.sPLSDA.ranking.html">get.sPLSDA.ranking()</a></code>
 </li>
-<li>added <code><a href="../reference/sPLSDA.enrichment.html">sPLSDA.enrichment()</a></code>: GSEA on the complete ranking, over-representation on the selected proteins, using as background the proteins that entered the model. It returns the usual <code>DEprot.enrichResult</code> object, hence <code><a href="../reference/NES.plot.html">NES.plot()</a></code>, <code><a href="../reference/plot.GSEA.html">plot.GSEA()</a></code>, <code><a href="../reference/simplify.enrichment.html">simplify.enrichment()</a></code>, <code><a href="../reference/combine.enrichments.html">combine.enrichments()</a></code> and <code><a href="../reference/divergent.enrichment.html">divergent.enrichment()</a></code> work on it unchanged</li>
-<li>added <code><a href="../reference/plot.sPLSDA.scatter.html">plot.sPLSDA.scatter()</a></code>, <code><a href="../reference/plot.sPLSDA.scatter.123.html">plot.sPLSDA.scatter.123()</a></code>, <code><a href="../reference/plot.sPLSDA.cumulative.html">plot.sPLSDA.cumulative()</a></code>, <code><a href="../reference/plot.sPLSDA.biplot.html">plot.sPLSDA.biplot()</a></code>, <code><a href="../reference/plot.sPLSDA.loadings.html">plot.sPLSDA.loadings()</a></code>, <code><a href="../reference/plot.sPLSDA.tuning.html">plot.sPLSDA.tuning()</a></code>, <code><a href="../reference/plot.sPLSDA.performance.html">plot.sPLSDA.performance()</a></code>, <code><a href="../reference/plot.sPLSDA.stability.html">plot.sPLSDA.stability()</a></code> and <code><a href="../reference/plot.sPLSDA.auroc.html">plot.sPLSDA.auroc()</a></code>
+<li>added <code><a href="../reference/sPLSDA.enrichment.html">sPLSDA.enrichment()</a></code>: GSEA on the complete ranking, over-representation on the selected proteins, using as background the proteins that entered the model. It returns the usual <code>DEprot.enrichResult</code> object, hence <code><a href="../reference/NES.plot.html">NES.plot()</a></code>, <code>plot.GSEA()</code>, <code><a href="../reference/simplify.enrichment.html">simplify.enrichment()</a></code>, <code><a href="../reference/combine.enrichments.html">combine.enrichments()</a></code> and <code><a href="../reference/divergent.enrichment.html">divergent.enrichment()</a></code> work on it unchanged</li>
+<li>added <code>plot.sPLSDA.scatter()</code>, <code>plot.sPLSDA.scatter.123()</code>, <code>plot.sPLSDA.cumulative()</code>, <code>plot.sPLSDA.biplot()</code>, <code>plot.sPLSDA.loadings()</code>, <code>plot.sPLSDA.tuning()</code>, <code>plot.sPLSDA.performance()</code>, <code>plot.sPLSDA.stability()</code> and <code>plot.sPLSDA.auroc()</code>
 </li>
 <li>
 <code><a href="../reference/dot-ordination.slots.html">.ordination.slots()</a></code> accepts <code>DEprot.sPLSDA</code> objects</li>
@@ -111,6 +142,11 @@
 <code><a href="../reference/geneset.enrichment.html">geneset.enrichment()</a></code> now applies <code>pvalueCutoff</code> and <code>qvalueCutoff</code> to the GSEA results as well: <code><a href="https://rdrr.io/pkg/clusterProfiler/man/GSEA.html" class="external-link">clusterProfiler::GSEA()</a></code> does not provide a q-value threshold and, depending on the version installed, does not always filter on the adjusted p-values, hence genesets with an adjusted p-value and a q-value far above the thresholds requested were reported as significant. The three conditions (uncorrected p-value, adjusted p-value and q-value) are verified by DEprot itself on both ORA and GSEA results, and the genesets whose q-value could not be estimated (<code>NA</code>) are kept</li>
 <li>in <code><a href="../reference/NES.plot.html">NES.plot()</a></code>, and in the NES plot returned by <code><a href="../reference/geneset.enrichment.html">geneset.enrichment()</a></code>, the transparency of the bars stays mapped on the <code>-log10</code> of the adjusted p-value, but the legend is now labelled with the p-values themselves: the breaks are spaced logarithmically and picked among round values (0.05, 0.01, 0.001, …), so that the most opaque bars remain the most significant while the numbers displayed can be read directly. An adjusted p-value of 0 no longer results in an infinite transparency</li>
 <li>empty discoveries are handled: a warning is thrown when no geneset passes the thresholds, the plots built on the results are returned as <code>NULL</code> instead of interrupting the analyses, and <code><a href="../reference/NES.plot.html">NES.plot()</a></code> stops with an explicit message</li>
+<li>
+<code><a href="../reference/expression.boxplot.html">expression.boxplot()</a></code>: the Wilcoxon p-values follow the defaults of <code><a href="https://rdrr.io/r/stats/wilcox.test.html" class="external-link">wilcox.test()</a></code>, i.e. exact whenever they can be computed. The normal approximation (<code>exact = FALSE</code>) made the comparisons between few replicates look stronger than they are: two groups of 3 samples that do not overlap gave p = 0.081, and 0.0495 (one star) with <code>pairwise.test.type = "kruskal.test"</code>, which dropped the continuity correction as well, while the exact p-value cannot go below 0.1</li>
+<li>
+<code><a href="../reference/expression.boxplot.html">expression.boxplot()</a></code> gains <code>paired.test</code> and <code>replicate.column</code>, which work as in <code>diff.analyses()</code>: the samples are matched between groups through their replicate ID, the t-tests become paired t-tests and the Wilcoxon test a signed-rank test. With more than two groups the global p-value comes from a repeated-measures ANOVA or from a Friedman test. <code>pairwise.test.type = "paired t-test"</code> was accepted, but it ran an unpaired t-test: it now performs the paired test and requires replicate.column</li>
+<li>in <code><a href="../reference/expression.boxplot.html">expression.boxplot()</a></code> all the p-values, global label and significance symbols included, are computed by the function itself and drawn with <code><a href="https://rpkgs.datanovia.com/ggpubr/reference/stat_pvalue_manual.html" class="external-link">ggpubr::stat_pvalue_manual()</a></code>: they no longer depend on the ggpubr version installed (the compare_means() of ggpubr 0.6.2 sets <code>exact = FALSE</code> when it is not specified), and with <code>pairwise.include.ns = FALSE</code> the non-significant brackets are removed for both label styles. With several proteins the global label is placed above the brackets of its own panel</li>
 <li>updated overview vignette, manual and tests accordingly</li>
 </ul><p><br></p>
 </div>
@@ -121,7 +157,7 @@
 <code><a href="../reference/load.counts2.html">load.counts2()</a></code> (and <code><a href="../reference/load.counts.html">load.counts()</a></code>) accept a protein.info table at loading; the IDs can be given as row names, in a prot.id column or in any column indicated by protein.info.id.column. The table is re-ordered on the counts: unannotated proteins are filled with NA and annotations of proteins absent from the counts are discarded</li>
 <li>added <code><a href="../reference/add.protein.info.html">add.protein.info()</a></code> to attach, replace or remove the annotation of an object built previously</li>
 <li>added <code><a href="../reference/get.protein.info.html">get.protein.info()</a></code> to extract the annotation table from an object, in the same fashion as get.metadata()</li>
-<li>the annotation is propagated by <code><a href="../reference/filter.proteins.html">filter.proteins()</a></code>, <code><a href="../reference/remove.undetected.proteins.html">remove.undetected.proteins()</a></code>, <code><a href="../reference/harmonize.batches.html">harmonize.batches()</a></code>, <code><a href="../reference/filter.samples.html">filter.samples()</a></code> and by all the <code>diff.analyses*()</code> functions</li>
+<li>the annotation is propagated by <code>filter.proteins()</code>, <code><a href="../reference/remove.undetected.proteins.html">remove.undetected.proteins()</a></code>, <code><a href="../reference/harmonize.batches.html">harmonize.batches()</a></code>, <code>filter.samples()</code> and by all the <code>diff.analyses*()</code> functions</li>
 <li>
 <code><a href="../reference/get.results.html">get.results()</a></code> gains protein.info.columns and protein.info.prefix: the annotation is appended only on request, using the keywords “none” (default) and “all” or a vector of column names. The columns are bound to the results by protein ID (not by position) and colliding names are made unique</li>
 <li>
@@ -131,7 +167,7 @@
 <li>the parameters of <code>randomize.missing.values</code> (<code>group.column</code>, <code>percentage.missing</code>, <code>tail.percentage</code>) are retrieved automatically when the randomization has already been run; the counts are selected at the lowest level available (raw &gt; normalized &gt; randomized &gt; imputed)</li>
 <li>contrast-level diagnostics are computed when a <code>DEprot.analyses</code> object is provided, including the directional MNAR classification and the <code>testable</code> flag for the proteins missing in both groups</li>
 <li>added class <code>DEprot.missingness</code> with <code>show</code>, <code>summary</code> and <code>plot</code> methods</li>
-<li>fixed the <code>ComplexUpset</code> themes in <code><a href="../reference/plot.upset.html">plot.upset()</a></code>, which were not valid anymore since <code>ggplot2</code> v4.0.0</li>
+<li>fixed the <code>ComplexUpset</code> themes in <code>plot.upset()</code>, which were not valid anymore since <code>ggplot2</code> v4.0.0</li>
 <li>added time-course analyses: <code><a href="../reference/analyze.timecourse.html">analyze.timecourse()</a></code> returns an object of the new class <code>DEprot.timecourse</code> (with <code>show</code>, <code>summary</code> and <code>plot</code> methods). Time is handled as a <strong>numeric</strong> covariate: a natural-spline basis is fitted by <code>limma</code> and all the time coefficients are tested jointly by a moderated F-test, resulting in a single test per protein and therefore in no contrast to define</li>
 <li>
 <code><a href="../reference/analyze.timecourse.html">analyze.timecourse()</a></code>: the spline degrees of freedom are capped automatically at <code>n.timepoints - 2</code> (a saturated spline being equivalent to treating the time as a factor), and a linear trend is fitted below 4 timepoints; the <code>time.transform</code> option (<code>log2</code>, <code>log10</code>, <code>log1p</code>, <code>sqrt</code>) re-spaces log-spaced designs so that the last timepoint does not dominate the fit</li>
@@ -140,7 +176,7 @@
 <li>
 <code><a href="../reference/analyze.timecourse.html">analyze.timecourse()</a></code>: the trending proteins are soft-clustered (c-means, or PAM) on the Z-scored <strong>fitted</strong> curves rather than on the raw timepoint means, which makes the clustering robust to unequal time spacing and to missing values; the fuzzifier and the number of clusters are estimated from the data when not provided</li>
 <li>added <code><a href="../reference/rank.timecourse.html">rank.timecourse()</a></code> to re-rank the proteins, globally and within each cluster, without refitting the model, and <code><a href="../reference/get.timecourse.results.html">get.timecourse.results()</a></code> to retrieve the results with cluster/top-N subsetting</li>
-<li>added <code><a href="../reference/plot.timecourse.protein.html">plot.timecourse.protein()</a></code> (measured points, mean ± SEM and fitted trajectory of individual proteins) and <code><a href="../reference/plot.timecourse.profiles.html">plot.timecourse.profiles()</a></code> (one panel per cluster, lines colored by membership). Both accept <code>values = "counts"</code>, <code>"log2FC"</code> (relative to <code>reference.time</code>) or <code>"zscore"</code>
+<li>added <code>plot.timecourse.protein()</code> (measured points, mean ± SEM and fitted trajectory of individual proteins) and <code>plot.timecourse.profiles()</code> (one panel per cluster, lines colored by membership). Both accept <code>values = "counts"</code>, <code>"log2FC"</code> (relative to <code>reference.time</code>) or <code>"zscore"</code>
 </li>
 <li>added <code><a href="../reference/heatmap.timecourse.html">heatmap.timecourse()</a></code>: heatmap of the trending proteins with the rows split by cluster, sortable by <code>rank</code>, <code>membership</code>, <code>peak.time</code>, <code>amplitude</code> or <code>hclust</code>, and displaying either the measured means or the smooth fitted trajectories</li>
 <li>added <code><a href="../reference/timecourse.enrichment.html">timecourse.enrichment()</a></code>: over-representation analyses run independently on each cluster, using all the quantified proteins as universe, returning an object of the new class <code>DEprot.timecourse.enrichment</code> (with <code>show</code> and <code>plot</code> methods). The dotplot shows the enrichment as dot size, the significance as color, and the number of proteins of the geneset written inside each dot</li>
@@ -157,13 +193,13 @@
 <li>the parameters that the destination classes cannot store (log base, normalization/imputation methods, contrasts, thresholds) are kept in the metadata of the exported object; <code>keep.object = TRUE</code> allows a lossless round-trip</li>
 <li>
 <code>SummarizedExperiment</code>, <code>QFeatures</code> and <code>MSnbase</code> are optional dependencies: requested only when needed and never installed without confirmation</li>
-<li>added <code><a href="../reference/detect.outliers.html">detect.outliers()</a></code>: automatic per-sample QC flagging combining median inter-sample correlation, robust Mahalanobis distance in PC space and missing rate; returns a <code>DEprot.outliers</code> object (with <code>show</code> and <code>plot</code> methods) whose <code>outliers</code> slot can be passed directly to <code><a href="../reference/filter.samples.html">filter.samples()</a></code>
+<li>added <code><a href="../reference/detect.outliers.html">detect.outliers()</a></code>: automatic per-sample QC flagging combining median inter-sample correlation, robust Mahalanobis distance in PC space and missing rate; returns a <code>DEprot.outliers</code> object (with <code>show</code> and <code>plot</code> methods) whose <code>outliers</code> slot can be passed directly to <code>filter.samples()</code>
 </li>
-<li>added <code><a href="../reference/diff.analyses.proDA.html">diff.analyses.proDA()</a></code>: differential analyses on left-censored data using proDA. The missing values are not replaced but modelled as observations below the detection limit, so that the uncertainty on the undetected values propagates into lfcSE instead of being compressed by the imputation. It requires counts that still contain the missing values (which.data = “normalized”) and it is the natural continuation of a strongly-MNAR verdict of missingness.diagnostic(), whose output can be passed directly through missingness.object the results table of <code><a href="../reference/diff.analyses.proDA.html">diff.analyses.proDA()</a></code> keeps the columns of the other differential functions and adds n.detected.<group> and n.approx; each contrast stores a proDA.fit element with the fitted model and the per-sample dropout curves</group></li>
+<li>added <code>diff.analyses.proDA()</code>: differential analyses on left-censored data using proDA. The missing values are not replaced but modelled as observations below the detection limit, so that the uncertainty on the undetected values propagates into lfcSE instead of being compressed by the imputation. It requires counts that still contain the missing values (which.data = “normalized”) and it is the natural continuation of a strongly-MNAR verdict of missingness.diagnostic(), whose output can be passed directly through missingness.object the results table of <code>diff.analyses.proDA()</code> keeps the columns of the other differential functions and adds n.detected.<group> and n.approx; each contrast stores a proDA.fit element with the fitted model and the per-sample dropout curves</group></li>
 <li>
-<code><a href="../reference/filter.samples.html">filter.samples()</a></code> recognizes the new engine and re-runs the contrasts with the stored parameters</li>
+<code>filter.samples()</code> recognizes the new engine and re-runs the contrasts with the stored parameters</li>
 <li>
-<code><a href="../reference/diff.analyses.limma.html">diff.analyses.limma()</a></code> now returns the lfdr column when padj.method = “fdrtool”, as already stated in the manual proDA added to the dependencies</li>
+<code>diff.analyses.limma()</code> now returns the lfdr column when padj.method = “fdrtool”, as already stated in the manual proDA added to the dependencies</li>
 <li>updated overview vignette, manual and tests accordingly</li>
 <li>added time-course vignette</li>
 </ul><p><br></p>
@@ -185,7 +221,7 @@
 <li>
 <code>export.report</code> will plot the top.n proteins in the volcano</li>
 <li>updated vignette and manual accordingly</li>
-<li>added Principal Coordinate Analysis: <code><a href="../reference/perform.PCoA.html">perform.PCoA()</a></code> with <code><a href="../reference/plot.PCoA.scatter.html">plot.PCoA.scatter()</a></code>, <code><a href="../reference/plot.PCoA.scatter.123.html">plot.PCoA.scatter.123()</a></code>, <code><a href="../reference/plot.PCoA.cumulative.html">plot.PCoA.cumulative()</a></code> and <code><a href="../reference/plot.PCoA.biplot.html">plot.PCoA.biplot()</a></code>, computed from a <code>DEprot.correlation</code> object</li>
+<li>added Principal Coordinate Analysis: <code><a href="../reference/perform.PCoA.html">perform.PCoA()</a></code> with <code>plot.PCoA.scatter()</code>, <code>plot.PCoA.scatter.123()</code>, <code>plot.PCoA.cumulative()</code> and <code>plot.PCoA.biplot()</code>, computed from a <code>DEprot.correlation</code> object</li>
 <li>updated correlation class, now contains also a slot with the correlation method used</li>
 <li>re-arrangement of internal functions</li>
 <li>update vignette and manual</li>

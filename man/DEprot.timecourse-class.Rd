@@ -34,6 +34,6 @@ DEprot.timecourse class
 
 \item{\code{params}}{list of all the parameters used for the analysis. Class: \code{"ANY"}.}
 
-\item{\code{profile.plot}}{ggplot object corresponding to the output of \code{plot.timecourse.profiles} for this object. Class: \code{"ANY"}.}
+\item{\code{profile.plot}}{ggplot object corresponding to the output of \code{timecourse.profiles.plot} for this object. Class: \code{"ANY"}.}
 }}
 

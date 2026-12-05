@@ -92,7 +92,7 @@ mm <- generate.mm(DEprot.object = DEprot::test.toolbox$diff.exp.limma,
 
 }
 \seealso{
-\link{export.report}, \link{impute.counts}, \link{diff.analyses}, \link{geneset.enrichment}
+\link{export.report}, \link{impute.counts}, \link{run.diff.analyses}, \link{geneset.enrichment}
 }
 \author{
 Sebastian Gregoricchio

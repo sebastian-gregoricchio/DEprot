@@ -31,3 +31,5 @@
 ^manual$
 ^rstudio-export\.zip$
 ^.*\.zip$
+^LICENSE$
+^vignettes/articles$

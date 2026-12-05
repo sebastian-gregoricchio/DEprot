@@ -119,8 +119,8 @@ test_that("errors are returned with less than three timepoints", {
 test_that("errors are returned by the getters and plots with a wrong object class", {
   expect_error(rank.timecourse(DEprot.timecourse.object = dpo))
   expect_error(get.timecourse.results(DEprot.timecourse.object = dpo))
-  expect_error(plot.timecourse.protein(DEprot.timecourse.object = dpo, protein.id = "protein.1"))
-  expect_error(plot.timecourse.profiles(DEprot.timecourse.object = dpo))
+  expect_error(timecourse.protein.plot(DEprot.timecourse.object = dpo, protein.id = "protein.1"))
+  expect_error(timecourse.profiles.plot(DEprot.timecourse.object = dpo))
   expect_error(heatmap.timecourse(DEprot.timecourse.object = dpo))
 })
 
@@ -128,10 +128,10 @@ test_that("errors are returned by the getters and plots with a wrong object clas
 test_that("errors are returned for invalid argument values", {
   expect_error(rank.timecourse(DEprot.timecourse.object = tc, rank.by = "wrong.metric"))
   expect_error(heatmap.timecourse(DEprot.timecourse.object = tc, order.by = "wrong.order"))
-  expect_error(plot.timecourse.protein(DEprot.timecourse.object = tc,
+  expect_error(timecourse.protein.plot(DEprot.timecourse.object = tc,
                                        protein.id = "protein.1",
                                        values = "wrong.values"))
-  expect_error(plot.timecourse.protein(DEprot.timecourse.object = tc,
+  expect_error(timecourse.protein.plot(DEprot.timecourse.object = tc,
                                        protein.id = "not.a.protein"))
 })
 
@@ -278,7 +278,7 @@ test_that("the hard clustering works and returns no membership", {
 
   expect_equal(tc.pam@clusters$method, "pam")
   expect_true(all(is.na(tc.pam@results$membership)))
-  expect_no_error(plot.timecourse.profiles(DEprot.timecourse.object = tc.pam))
+  expect_no_error(timecourse.profiles.plot(DEprot.timecourse.object = tc.pam))
 })
 
 
@@ -459,7 +459,7 @@ test_that("no error is returned by the individual protein plots", {
   best <- get.timecourse.results(DEprot.timecourse.object = tc, top.n = 1)$prot.id
 
   for (v in c("counts", "log2FC", "zscore")) {
-    expect_s3_class(plot.timecourse.protein(DEprot.timecourse.object = tc,
+    expect_s3_class(timecourse.protein.plot(DEprot.timecourse.object = tc,
                                             protein.id = best,
                                             values = v),
                     "ggplot")
@@ -467,7 +467,7 @@ test_that("no error is returned by the individual protein plots", {
 
   ## several proteins, custom color, shapes and log axis
   multi <- get.timecourse.results(DEprot.timecourse.object = tc, top.n = 4)$prot.id
-  expect_s3_class(plot.timecourse.protein(DEprot.timecourse.object = tc,
+  expect_s3_class(timecourse.protein.plot(DEprot.timecourse.object = tc,
                                           protein.id = multi,
                                           color = "steelblue",
                                           shape.column = "replicate",
@@ -476,7 +476,7 @@ test_that("no error is returned by the individual protein plots", {
                   "ggplot")
 
   ## the groups get their own curve
-  expect_s3_class(plot.timecourse.protein(DEprot.timecourse.object = tc.groups,
+  expect_s3_class(timecourse.protein.plot(DEprot.timecourse.object = tc.groups,
                                           protein.id = get.timecourse.results(tc.groups, top.n = 1)$prot.id,
                                           values = "log2FC",
                                           group.colors = c(treated = "red", control = "grey40")),
@@ -487,7 +487,7 @@ test_that("no error is returned by the individual protein plots", {
 test_that("the deprecated scale.expression argument still works", {
   best <- get.timecourse.results(DEprot.timecourse.object = tc, top.n = 1)$prot.id
 
-  expect_warning(plot.timecourse.protein(DEprot.timecourse.object = tc,
+  expect_warning(timecourse.protein.plot(DEprot.timecourse.object = tc,
                                          protein.id = best,
                                          scale.expression = TRUE))
 })
@@ -495,10 +495,10 @@ test_that("the deprecated scale.expression argument still works", {
 
 test_that("no error is returned by the cluster profile plots", {
   for (v in c("zscore", "log2FC", "counts")) {
-    expect_s3_class(plot.timecourse.profiles(DEprot.timecourse.object = tc, values = v), "ggplot")
+    expect_s3_class(timecourse.profiles.plot(DEprot.timecourse.object = tc, values = v), "ggplot")
   }
 
-  expect_s3_class(plot.timecourse.profiles(DEprot.timecourse.object = tc,
+  expect_s3_class(timecourse.profiles.plot(DEprot.timecourse.object = tc,
                                            clusters = c(1, 2),
                                            top.n = 20,
                                            line.color = "grey60",
@@ -506,10 +506,10 @@ test_that("no error is returned by the cluster profile plots", {
                                            log.x = TRUE),
                   "ggplot")
 
-  expect_s3_class(plot.timecourse.profiles(DEprot.timecourse.object = tc.groups), "ggplot")
+  expect_s3_class(timecourse.profiles.plot(DEprot.timecourse.object = tc.groups), "ggplot")
 
   ## nothing left to plot
-  expect_error(plot.timecourse.profiles(DEprot.timecourse.object = tc, clusters = 99))
+  expect_error(timecourse.profiles.plot(DEprot.timecourse.object = tc, clusters = 99))
 })
 
 
@@ -546,7 +546,7 @@ test_that("no error is returned by the heatmaps", {
 test_that("the reference time is snapped to the closest timepoint", {
   best <- get.timecourse.results(DEprot.timecourse.object = tc, top.n = 1)$prot.id
 
-  expect_warning(plot.timecourse.protein(DEprot.timecourse.object = tc,
+  expect_warning(timecourse.protein.plot(DEprot.timecourse.object = tc,
                                          protein.id = best,
                                          values = "log2FC",
                                          reference.time = 3))

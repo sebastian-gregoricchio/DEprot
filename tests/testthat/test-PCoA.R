@@ -2,7 +2,7 @@
 dpo <- DEprot::test.toolbox$dpo.imp
 
 ## Correlation object from the real data (spearman)
-corr <- plot.correlation.heatmap(DEprot.object = dpo,
+corr <- correlation.heatmap.plot(DEprot.object = dpo,
                                  correlation.method = "spearman")
 
 n.samples <- nrow(corr@corr.matrix)
@@ -283,108 +283,108 @@ test_that("perform.PCoA rejects a non-DEprot.correlation input", {
 
 
 # ---------------------------------------------------------------------
-# plot.PCoA.scatter
+# PCoA.scatter.plot
 # ---------------------------------------------------------------------
 
-test_that("plot.PCoA.scatter returns a ggplot", {
-  expect_s3_class(plot.PCoA.scatter(pcoa, PCo.x = 1, PCo.y = 2), "ggplot")
+test_that("PCoA.scatter.plot returns a ggplot", {
+  expect_s3_class(PCoA.scatter.plot(pcoa, PCo.x = 1, PCo.y = 2), "ggplot")
 })
 
-test_that("plot.PCoA.scatter honours color/shape/label columns", {
-  p <- plot.PCoA.scatter(pcoa, PCo.x = 1, PCo.y = 2,
+test_that("PCoA.scatter.plot honours color/shape/label columns", {
+  p <- PCoA.scatter.plot(pcoa, PCo.x = 1, PCo.y = 2,
                          color.column = "condition",
                          shape.column = "replicate",
                          label.column = "replicate")
   expect_s3_class(p, "ggplot")
 })
 
-test_that("plot.PCoA.scatter axis labels report the coordinate and the variance", {
-  p <- plot.PCoA.scatter(pcoa, PCo.x = 1, PCo.y = 2)
+test_that("PCoA.scatter.plot axis labels report the coordinate and the variance", {
+  p <- PCoA.scatter.plot(pcoa, PCo.x = 1, PCo.y = 2)
   expect_match(p$labels$x, "PCo1")
   expect_match(p$labels$x, "%")
   expect_match(p$labels$y, "PCo2")
 })
 
-test_that("plot.PCoA.scatter rejects a wrong object class", {
-  expect_error(plot.PCoA.scatter(pcoa.load@axis.loadings), "DEprot.PCoA")
+test_that("PCoA.scatter.plot rejects a wrong object class", {
+  expect_error(PCoA.scatter.plot(pcoa.load@axis.loadings), "DEprot.PCoA")
 })
 
-test_that("plot.PCoA.scatter errors on non-existent aesthetic columns", {
-  expect_error(plot.PCoA.scatter(pcoa, color.column = "nope"), "color")
-  expect_error(plot.PCoA.scatter(pcoa, shape.column = "nope"), "shape")
-  expect_error(plot.PCoA.scatter(pcoa, label.column = "nope"), "label")
+test_that("PCoA.scatter.plot errors on non-existent aesthetic columns", {
+  expect_error(PCoA.scatter.plot(pcoa, color.column = "nope"), "color")
+  expect_error(PCoA.scatter.plot(pcoa, shape.column = "nope"), "shape")
+  expect_error(PCoA.scatter.plot(pcoa, label.column = "nope"), "label")
 })
 
-test_that("plot.PCoA.scatter errors on unavailable axes", {
-  expect_error(plot.PCoA.scatter(pcoa, PCo.x = 999, PCo.y = 1))
+test_that("PCoA.scatter.plot errors on unavailable axes", {
+  expect_error(PCoA.scatter.plot(pcoa, PCo.x = 999, PCo.y = 1))
 })
 
 
 # ---------------------------------------------------------------------
-# plot.PCoA.scatter.123
+# PCoA.scatter.123.plot
 # ---------------------------------------------------------------------
 
-test_that("plot.PCoA.scatter.123 returns a patchwork", {
+test_that("PCoA.scatter.123.plot returns a patchwork", {
   skip_if_not(pcoa@parameters$n.axes >= 3, "fewer than 3 axes available")
-  expect_s3_class(plot.PCoA.scatter.123(pcoa, color.column = "condition"), "patchwork")
+  expect_s3_class(PCoA.scatter.123.plot(pcoa, color.column = "condition"), "patchwork")
 })
 
-test_that("plot.PCoA.scatter.123 rejects a wrong object class", {
-  expect_error(plot.PCoA.scatter.123("x"), "DEprot.PCoA")
+test_that("PCoA.scatter.123.plot rejects a wrong object class", {
+  expect_error(PCoA.scatter.123.plot("x"), "DEprot.PCoA")
 })
 
-test_that("plot.PCoA.scatter.123 errors when fewer than 3 axes are available", {
+test_that("PCoA.scatter.123.plot errors when fewer than 3 axes are available", {
   p2 <- perform.PCoA(corr, n.axes = 2, verbose = FALSE)
-  expect_error(plot.PCoA.scatter.123(p2), "3 axes")
+  expect_error(PCoA.scatter.123.plot(p2), "3 axes")
 })
 
 
 # ---------------------------------------------------------------------
-# plot.PCoA.cumulative
+# PCoA.cumulative.plot
 # ---------------------------------------------------------------------
 
-test_that("plot.PCoA.cumulative returns a ggplot", {
-  expect_s3_class(plot.PCoA.cumulative(pcoa), "ggplot")
-  expect_s3_class(plot.PCoA.cumulative(pcoa, broken.stick = FALSE), "ggplot")
+test_that("PCoA.cumulative.plot returns a ggplot", {
+  expect_s3_class(PCoA.cumulative.plot(pcoa), "ggplot")
+  expect_s3_class(PCoA.cumulative.plot(pcoa, broken.stick = FALSE), "ggplot")
 })
 
-test_that("plot.PCoA.cumulative rejects a wrong object class", {
-  expect_error(plot.PCoA.cumulative("x"), "DEprot.PCoA")
+test_that("PCoA.cumulative.plot rejects a wrong object class", {
+  expect_error(PCoA.cumulative.plot("x"), "DEprot.PCoA")
 })
 
 
 # ---------------------------------------------------------------------
-# plot.PCoA.biplot
+# PCoA.biplot.plot
 # ---------------------------------------------------------------------
 
-test_that("plot.PCoA.biplot returns a ggplot when projections are available", {
-  expect_s3_class(plot.PCoA.biplot(pcoa.load, PCo.x = 1, PCo.y = 2,
+test_that("PCoA.biplot.plot returns a ggplot when projections are available", {
+  expect_s3_class(PCoA.biplot.plot(pcoa.load, PCo.x = 1, PCo.y = 2,
                                    color.column = "condition"), "ggplot")
 })
 
-test_that("plot.PCoA.biplot draws the requested number of arrows", {
-  p <- plot.PCoA.biplot(pcoa.load, PCo.x = 1, PCo.y = 2, n.loadings = 8)
+test_that("PCoA.biplot.plot draws the requested number of arrows", {
+  p <- PCoA.biplot.plot(pcoa.load, PCo.x = 1, PCo.y = 2, n.loadings = 8)
   expect_equal(n_arrows(p), 8)
 })
 
-test_that("plot.PCoA.biplot errors when the axis.loadings slot is empty", {
-  expect_error(plot.PCoA.biplot(pcoa), "axis.loadings")   # pcoa built without DEprot object
+test_that("PCoA.biplot.plot errors when the axis.loadings slot is empty", {
+  expect_error(PCoA.biplot.plot(pcoa), "axis.loadings")   # pcoa built without DEprot object
 })
 
-test_that("plot.PCoA.biplot rejects a wrong object class", {
-  expect_error(plot.PCoA.biplot("x"), "DEprot.PCoA")
+test_that("PCoA.biplot.plot rejects a wrong object class", {
+  expect_error(PCoA.biplot.plot("x"), "DEprot.PCoA")
 })
 
-test_that("plot.PCoA.biplot errors on unavailable axes", {
-  expect_error(plot.PCoA.biplot(pcoa.load, PCo.x = 999, PCo.y = 1))
+test_that("PCoA.biplot.plot errors on unavailable axes", {
+  expect_error(PCoA.biplot.plot(pcoa.load, PCo.x = 999, PCo.y = 1))
 })
 
-test_that("plot.PCoA.biplot min.abs.correlation filtering behaves", {
+test_that("PCoA.biplot.plot min.abs.correlation filtering behaves", {
   # a threshold above 1 removes every protein
-  expect_error(plot.PCoA.biplot(pcoa.load, min.abs.correlation = 1.1),
+  expect_error(PCoA.biplot.plot(pcoa.load, min.abs.correlation = 1.1),
                "min.abs.correlation")
   # a mild threshold still returns a plot
-  expect_s3_class(plot.PCoA.biplot(pcoa.load, min.abs.correlation = 0.1,
+  expect_s3_class(PCoA.biplot.plot(pcoa.load, min.abs.correlation = 0.1,
                                    n.loadings = 5), "ggplot")
 })
 

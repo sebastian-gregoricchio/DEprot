@@ -5,7 +5,7 @@
 #' the replicates of its own group), (ii) a robust squared Mahalanobis distance computed in the space of the
 #' first principal components, and (iii) the fraction of missing values. Each metric is compared to its own
 #' threshold and a sample is called an outlier when at least \code{min.flags} metrics are triggered.
-#' The vector of flagged samples can be passed directly to \link{filter.samples}.
+#' The vector of flagged samples can be passed directly to \link{samples.filter}.
 #'
 #' @param DEprot.object An object of class \code{DEprot} or \code{DEprot.analyses}.
 #' @param which.data String indicating which type of counts should be used for the correlation and the PCA. One among: 'raw', 'normalized', 'norm', 'randomized', 'random', 'imputed', 'imp'. Default: \code{"imputed"}.

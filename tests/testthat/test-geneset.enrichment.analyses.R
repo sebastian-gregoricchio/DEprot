@@ -82,12 +82,12 @@ test_that("the function NES.plot is not working for ORA analyses", {
 })
 
 
-test_that("the function plot.GSEA is working for GSEA analyses", {
-  expect_no_error(plot.GSEA(gsea.results = DEprot::test.toolbox$gsea.results, geneset.id = 1))
+test_that("the function GSEA.plot is working for GSEA analyses", {
+  expect_no_error(GSEA.plot(gsea.results = DEprot::test.toolbox$gsea.results, geneset.id = 1))
 })
 
-test_that("the function plot.GSEA is not working for ORA analyses", {
-  expect_error(plot.GSEA(gsea.results = DEprot::test.toolbox$ora.results, geneset.id = 1))
+test_that("the function GSEA.plot is not working for ORA analyses", {
+  expect_error(GSEA.plot(gsea.results = DEprot::test.toolbox$ora.results, geneset.id = 1))
 })
 
 

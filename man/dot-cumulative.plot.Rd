@@ -37,6 +37,6 @@ A ggplot object.
 }
 \description{
 Internal. Builds the barplot of the proportion of variance of each ordination axis with the
-cumulative curve on top. This is the shared body of \link{plot.PC.cumulative} and \link{plot.PCoA.cumulative}.
+cumulative curve on top. This is the shared body of \link{PC.cumulative.plot} and \link{PCoA.cumulative.plot}.
 }
 \keyword{internal}

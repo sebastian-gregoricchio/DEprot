@@ -87,9 +87,9 @@ the effect size is a Cohen's dz, obtained from \code{lfcSE}; when \code{lfcSE} i
 (\code{stat.test = "wilcoxon"}) the pooled standard deviation is used instead, which ignores the
 within-pair correlation and makes the estimate conservative.
 
-The function works on the output of all the differential functions of DEprot (\code{diff.analyses},
-\code{diff.analyses.limma}, \code{diff.analyses.prolfqua} and \code{diff.analyses.proDA}), since it only needs
-the fold changes and the per-group dispersions. For \code{diff.analyses.proDA} the standard deviations are
+The function works on the output of all the differential functions of DEprot (\code{run.diff.analyses},
+\code{run.diff.analyses.limma}, \code{run.diff.analyses.prolfqua} and \code{run.diff.analyses.proDA}), since it only needs
+the fold changes and the per-group dispersions. For \code{run.diff.analyses.proDA} the standard deviations are
 computed on the observed values only, so for the proteins affected by dropout they are estimated on the upper
 part of the intensity distribution and are under-estimated: restricting the estimation to the proteins
 quantified in all the samples (\code{min.effect.size} is not enough for this) gives a more conservative answer.

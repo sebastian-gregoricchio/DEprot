@@ -61,9 +61,9 @@ setClass(Class = "DEprot",
 #'        \item{\code{n.diff}: }{a summary table showing the number of proteins in each differential expression status (up/down/unresponsive, null)}
 #'        \item{\code{PCA.data}: }{output of \link{perform.PCA} for the subset of samples analyzed in a specific contrast}
 #'        \item{\code{PCA.plots}: }{combination of 3 plots: scatter PC1-vs-PC2, scatter PC2-vs-PC3, and cumulative bar plot}
-#'        \item{\code{correlations}: }{combination of Pearson and Spearman correlation heatmaps (obtained by \link{plot.correlation.heatmap}) for the subset of samples analyzed in a specific contrast}
-#'        \item{\code{volcano}: }{volcano plot showing the log2(FoldChange) x -log10(p.adjusted) of differential expression results; it can be regenerated using \link{plot.volcano}}
-#'        \item{\code{MA.plot}: }{MA-plot showing the log2(basemean) x log2(FoldChange) of differential expression results; it can be regenerated using \link{plot.MA}}}
+#'        \item{\code{correlations}: }{combination of Pearson and Spearman correlation heatmaps (obtained by \link{correlation.heatmap.plot}) for the subset of samples analyzed in a specific contrast}
+#'        \item{\code{volcano}: }{volcano plot showing the log2(FoldChange) x -log10(p.adjusted) of differential expression results; it can be regenerated using \link{volcano.plot}}
+#'        \item{\code{MA.plot}: }{MA-plot showing the log2(basemean) x log2(FoldChange) of differential expression results; it can be regenerated using \link{MA.plot}}}
 #' @slot contrasts List of contrasts. each contrast is a vector indicating, in the order: metadata.table.column - groupA - groupB; (groupA / group B). Class: \code{"ANY"}.
 #' @slot differential.analyses.params List of parameters used to run the differential analyses (fold change thresholds, p-value threshold, p-adjustment method, etc.). Class: \code{"ANY"}.
 #'
@@ -87,7 +87,7 @@ setClass(Class = "DEprot.analyses",
 #' @slot prcomp object of class \code{prcomp} (or output from \code{pcaMethods::pca}, method = "nipals") corresponding to the full PCA output. Class: \code{"ANY"}.
 #' @slot PCs data.frame combining the PC scores and the metadata table, useful for replotting. Class: \code{"ANY"}.
 #' @slot importance statistical summary table for the PCA analyses per each PC. Class: \code{"ANY"}.
-#' @slot cumulative.PC.plot ggplot object corresponding to out put of \code{plot.PC.cumulative} for this object. Class: \code{"ANY"}.
+#' @slot cumulative.PC.plot ggplot object corresponding to out put of \code{PC.cumulative.plot} for this object. Class: \code{"ANY"}.
 #'
 #' @export
 
@@ -200,7 +200,7 @@ setClass(Class = "DEprot.PCoA",
 #' @slot counts.used the counts matrix (log2) effectively used to fit the model, after the removal of the proteins carrying no information. Class: \code{"ANY"}.
 #' @slot tuning list with the grid of \code{keepX} tested, the cross-validated error over that grid and the values retained; \code{NULL} when \code{keepX} was provided by the user. Class: \code{"ANY"}.
 #' @slot performance list with the cross-validated error rates, the selection frequencies across the folds and the AUC; \code{NULL} when \code{validate = FALSE}. Class: \code{"ANY"}.
-#' @slot cumulative.plot ggplot object corresponding to the output of \link{plot.sPLSDA.cumulative} for this object. Class: \code{"ANY"}.
+#' @slot cumulative.plot ggplot object corresponding to the output of \link{sPLSDA.cumulative.plot} for this object. Class: \code{"ANY"}.
 #' @slot scatter.plot.123 patchwork object combining the comp1-vs-comp2 and comp3-vs-comp2 scatters. Class: \code{"ANY"}.
 #' @slot tuning.plot ggplot object showing the error over the \code{keepX} grid; \code{NULL} when no tuning was performed. Class: \code{"ANY"}.
 #' @slot performance.plot ggplot object showing the cross-validated error per number of components; \code{NULL} when no validation was performed. Class: \code{"ANY"}.
@@ -282,7 +282,7 @@ setClass(Class = "DEprot.counts.heatmap",
 #'
 #' @slot enrichment.discovery the direct output from \code{clusterProfiler::GSEA} or \code{clusterProfiler::enricher} (GSEA and ORA, respectively). Class: \code{"ANY"}.
 #' @slot protein.network a string plot showing protein networks (\code{clusterProfiler::cnetplot}). Class: \code{"ANY"}.
-#' @slot pathway.network a list with clusters and string plot showing pathway/set networks (\code{aPEAR::enrichmentNetwork}). Class: \code{"ANY"}.
+#' @slot pathway.network a list with clusters and string plot showing pathway/set networks (\code{aPEAR::enrichmentNetwork}; \code{NULL} if the optional package \code{aPEAR} is not installed). Class: \code{"ANY"}.
 #' @slot NES.plot (GSEA only) a bar plot showing the NES scores for each significantly enriched geneSet. Class: \code{"ANY"}.
 #' @slot dotplot_gene.ratio a dotplot showing the geneRatios for each significantly enriched geneSet. Class: \code{"ANY"}.
 #' @slot dotplot_fold.enrichment (ORA only) a dotplot showing the foldEnrichment for each significantly enriched geneSet. Class: \code{"ANY"}.
@@ -575,7 +575,7 @@ setClass(Class = "DEprot.outliers",
 #' @slot design model matrix used by limma for the fit. Class: \code{"ANY"}.
 #' @slot clusters list with the membership matrix, the centroids, the method, the number of clusters and the fuzzifier. \code{NULL} when the clustering was not performed. Class: \code{"ANY"}.
 #' @slot params list of all the parameters used for the analysis. Class: \code{"ANY"}.
-#' @slot profile.plot ggplot object corresponding to the output of \code{plot.timecourse.profiles} for this object. Class: \code{"ANY"}.
+#' @slot profile.plot ggplot object corresponding to the output of \code{timecourse.profiles.plot} for this object. Class: \code{"ANY"}.
 #'
 #' @export
 
@@ -885,12 +885,12 @@ setMethod(f = "plot",
               if (tolower(plot.type) %in% c("v", "volcano", "volcanos")) {
                 plots = lapply(seq_along(x$analyses.result.list),
                                function(i) {
-                                 plot.volcano(DEprot.analyses.object = x, contrast = i, label.top.n = label.top.n)
+                                 volcano.plot(DEprot.analyses.object = x, contrast = i, label.top.n = label.top.n)
                                }) }
               else if (tolower(plot.type) %in% c("m", "ma", "mas")) {
                 plots = lapply(seq_along(x$analyses.result.list),
                                function(i) {
-                                 plot.MA(DEprot.analyses.object = x, contrast = i, label.top.n = label.top.n)
+                                 MA.plot(DEprot.analyses.object = x, contrast = i, label.top.n = label.top.n)
                                }) }
               else if (tolower(plot.type) %in% c("c", "cor", "corr", "cors", "corrs", "correlation", "correlations")) {
                 plots = lapply(seq_along(x$analyses.result.list),

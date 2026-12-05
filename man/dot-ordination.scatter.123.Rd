@@ -55,6 +55,6 @@ A patchwork object.
 }
 \description{
 Internal. Builds the combined axis1-vs-axis2 / axis3-vs-axis2 scatters. This is the shared
-body of \link{plot.PC.scatter.123} and \link{plot.PCoA.scatter.123}.
+body of \link{PC.scatter.123.plot} and \link{PCoA.scatter.123.plot}.
 }
 \keyword{internal}

@@ -12,7 +12,6 @@
 #' @import ggtext
 #' @import clusterProfiler
 #' @import viridis
-#' @import aPEAR
 #'
 #' @author Sebastian Gregoricchio
 #'
@@ -177,9 +176,8 @@ simplify.enrichment =
 
     if (toupper(enrichment.type) == "GSEA") { ### GSEA analyses
       ## plot pathway networks
-      pathway.network.clusters = tryCatch(aPEAR::findPathClusters(filtered_results@result),error = function(x)(return(NULL)))
-      pathway.network.plot = tryCatch(aPEAR::enrichmentNetwork(filtered_results@result, drawEllipses = TRUE, colorBy = "NES"),
-                                      error = function(x)(return(NULL)))
+      pathway.network.clusters = .aPEAR.try(aPEAR::findPathClusters(filtered_results@result))
+      pathway.network.plot = .aPEAR.try(aPEAR::enrichmentNetwork(filtered_results@result, drawEllipses = TRUE, colorBy = "NES"))
 
       NES.plot = tryCatch(DEprot::NES.plot(enrichResult = filtered_results,
                                            pos.NES.label = contrasts.info$var.1,
@@ -191,9 +189,8 @@ simplify.enrichment =
 
     } else { ## ORA analyses
       ## plot pathway networks
-      pathway.network.clusters = tryCatch(aPEAR::findPathClusters(filtered_results@result),error = function(x)(return(NULL)))
-      pathway.network.plot = tryCatch(aPEAR::enrichmentNetwork(filtered_results@result, colorBy = 'pvalue', colorType = 'pval', pCutoff = -5, nodeSize = "Count"),
-                                      error = function(x)(return(NULL)))
+      pathway.network.clusters = .aPEAR.try(aPEAR::findPathClusters(filtered_results@result))
+      pathway.network.plot = .aPEAR.try(aPEAR::enrichmentNetwork(filtered_results@result, colorBy = 'pvalue', colorType = 'pval', pCutoff = -5, nodeSize = "Count"))
 
       NES.plot = NULL
 

@@ -22,7 +22,6 @@
 #' @import clusterProfiler
 #' @import ggtext
 #' @import viridis
-#' @import aPEAR
 #' @importFrom stats cor.test
 #'
 #' @author Sebastian Gregoricchio
@@ -381,9 +380,8 @@ geneset.enrichment =
 
 
       ## plot pathway networks
-      pathway.network.clusters = tryCatch(aPEAR::findPathClusters(enrichment.discovery@result),error = function(x)(return(NULL)))
-      pathway.network.plot = tryCatch(aPEAR::enrichmentNetwork(enrichment.discovery@result, drawEllipses = TRUE, colorBy = "NES"),
-                                      error = function(x)(return(NULL)))
+      pathway.network.clusters = .aPEAR.try(aPEAR::findPathClusters(enrichment.discovery@result))
+      pathway.network.plot = .aPEAR.try(aPEAR::enrichmentNetwork(enrichment.discovery@result, drawEllipses = TRUE, colorBy = "NES"))
 
       NES.plot = tryCatch(plot_NES(gsea.object = enrichment.discovery,
                                    pos.NES.label = contrasts.info$var.1,
@@ -427,9 +425,8 @@ geneset.enrichment =
       used.universe = universe
 
       ## plot pathway networks
-      pathway.network.clusters = tryCatch(aPEAR::findPathClusters(enrichment.discovery@result),error = function(x)(return(NULL)))
-      pathway.network.plot = tryCatch(aPEAR::enrichmentNetwork(enrichment.discovery@result, colorBy = 'pvalue', colorType = 'pval', pCutoff = -5, nodeSize = "Count"),
-                                      error = function(x)(return(NULL)))
+      pathway.network.clusters = .aPEAR.try(aPEAR::findPathClusters(enrichment.discovery@result))
+      pathway.network.plot = .aPEAR.try(aPEAR::enrichmentNetwork(enrichment.discovery@result, colorBy = 'pvalue', colorType = 'pval', pCutoff = -5, nodeSize = "Count"))
 
       NES.plot = NULL
 

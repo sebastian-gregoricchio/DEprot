@@ -223,7 +223,7 @@
 #' @title .ordination.scatter
 #'
 #' @description Internal. Builds the scatter plot of two ordination axes. This is the shared body of
-#' \link{plot.PC.scatter} and \link{plot.PCoA.scatter}.
+#' \link{PC.scatter.plot} and \link{PCoA.scatter.plot}.
 #'
 #' @param coordinates data.frame combining the ordination coordinates and the metadata.
 #' @param importance importance/summary table of the ordination.
@@ -351,7 +351,7 @@
 #' @title .ordination.scatter.123
 #'
 #' @description Internal. Builds the combined axis1-vs-axis2 / axis3-vs-axis2 scatters. This is the shared
-#' body of \link{plot.PC.scatter.123} and \link{plot.PCoA.scatter.123}.
+#' body of \link{PC.scatter.123.plot} and \link{PCoA.scatter.123.plot}.
 #'
 #' @param coordinates data.frame combining the ordination coordinates and the metadata.
 #' @param metadata metadata table of the samples used in the ordination.
@@ -487,7 +487,7 @@
 #' @title .cumulative.plot
 #'
 #' @description Internal. Builds the barplot of the proportion of variance of each ordination axis with the
-#' cumulative curve on top. This is the shared body of \link{plot.PC.cumulative} and \link{plot.PCoA.cumulative}.
+#' cumulative curve on top. This is the shared body of \link{PC.cumulative.plot} and \link{PCoA.cumulative.plot}.
 #'
 #' @param importance importance/summary table of the ordination.
 #' @param axis.prefix String indicating the prefix of the axes ('PC' or 'PCo').
@@ -588,7 +588,7 @@
 #'
 #' @description Internal. Ranks the variables by their euclidean distance from the origin in the selected
 #' 2D plane and rescales them so that the arrows fit visually within the range of the sample scores.
-#' Shared by \link{plot.PC.biplot} and \link{plot.PCoA.biplot}.
+#' Shared by \link{PC.biplot.plot} and \link{PCoA.biplot.plot}.
 #'
 #' @param loadings.df data.frame with at least the columns \code{variable}, \code{loading.x}, \code{loading.y}.
 #' @param scores.x Numeric vector of the sample scores displayed on the x-axis.

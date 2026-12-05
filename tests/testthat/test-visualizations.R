@@ -78,74 +78,74 @@ test_that("heatmap.counts works for differential analyses (average groups)", {
 
 
 ### MA plot
-test_that("plot.MA works ", {
-  expect_no_error(plot.MA(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma, contrast = 1))
+test_that("MA.plot works ", {
+  expect_no_error(MA.plot(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma, contrast = 1))
 })
 
-test_that("plot.MA works with uncorrected pvalue (label in box)", {
-  expect_no_error(plot.MA(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma, contrast = 1, use.uncorrected.pvalue = T, dot.labels = "protein.19", labels.in.boxes = TRUE))
+test_that("MA.plot works with uncorrected pvalue (label in box)", {
+  expect_no_error(MA.plot(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma, contrast = 1, use.uncorrected.pvalue = T, dot.labels = "protein.19", labels.in.boxes = TRUE))
 })
 
-test_that("plot.MA works with uncorrected pvalue (label as text)", {
-  expect_no_error(plot.MA(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma, contrast = 1, use.uncorrected.pvalue = T, dot.labels = "protein.19", labels.in.boxes = FALSE))
-})
-
-
-
-
-test_that("plot.volcano works ", {
-  expect_no_error(plot.volcano(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma, contrast = 1))
-})
-
-test_that("plot.volcano works with uncorrected pvalue", {
-  expect_no_error(plot.volcano(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma, contrast = 1, use.uncorrected.pvalue = TRUE))
-})
-
-test_that("plot.volcano works (label in box)", {
-  expect_no_error(plot.volcano(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma, contrast = 1, dot.labels = "protein.19", labels.in.boxes = TRUE))
-})
-
-
-test_that("plot.volcano works (label as text)", {
-  expect_no_error(plot.volcano(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma, contrast = 1, dot.labels = "protein.19", labels.in.boxes = FALSE, label.top.n = 1, use.uncorrected.pvalue = TRUE))
+test_that("MA.plot works with uncorrected pvalue (label as text)", {
+  expect_no_error(MA.plot(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma, contrast = 1, use.uncorrected.pvalue = T, dot.labels = "protein.19", labels.in.boxes = FALSE))
 })
 
 
 
 
+test_that("volcano.plot works ", {
+  expect_no_error(volcano.plot(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma, contrast = 1))
+})
 
-test_that("plot.PC.cumulative works ", {
+test_that("volcano.plot works with uncorrected pvalue", {
+  expect_no_error(volcano.plot(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma, contrast = 1, use.uncorrected.pvalue = TRUE))
+})
+
+test_that("volcano.plot works (label in box)", {
+  expect_no_error(volcano.plot(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma, contrast = 1, dot.labels = "protein.19", labels.in.boxes = TRUE))
+})
+
+
+test_that("volcano.plot works (label as text)", {
+  expect_no_error(volcano.plot(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma, contrast = 1, dot.labels = "protein.19", labels.in.boxes = FALSE, label.top.n = 1, use.uncorrected.pvalue = TRUE))
+})
+
+
+
+
+
+test_that("PC.cumulative.plot works ", {
   pca = perform.PCA(DEprot.object = DEprot::test.toolbox$dpo.imp)
-  expect_no_error(plot.PC.cumulative(DEprot.PCA.object = pca))
+  expect_no_error(PC.cumulative.plot(DEprot.PCA.object = pca))
 })
 
 
-test_that("plot.PC.scatter works ", {
+test_that("PC.scatter.plot works ", {
   pca = perform.PCA(DEprot.object = DEprot::test.toolbox$dpo.imp)
-  expect_no_error(plot.PC.scatter(DEprot.PCA.object = pca, color.column = "condition", shape.column = "replicate", label.column = "replicate"))
+  expect_no_error(PC.scatter.plot(DEprot.PCA.object = pca, color.column = "condition", shape.column = "replicate", label.column = "replicate"))
 })
 
-test_that("plot.PC.scatter.123 works ", {
+test_that("PC.scatter.123.plot works ", {
   pca = perform.PCA(DEprot.object = DEprot::test.toolbox$dpo.imp)
-  expect_no_error(plot.PC.scatter.123(DEprot.PCA.object = pca, color.column = "condition", shape.column = "replicate", label.column = "replicate"))
+  expect_no_error(PC.scatter.123.plot(DEprot.PCA.object = pca, color.column = "condition", shape.column = "replicate", label.column = "replicate"))
 })
 
 
-test_that("plot.PC.biplot works ", {
+test_that("PC.biplot.plot works ", {
   pca = perform.PCA(DEprot.object = DEprot::test.toolbox$dpo.imp)
-  expect_no_error(plot.PC.biplot(DEprot.PCA.object = pca, color.column = "condition", shape.column = "replicate", label.column = "replicate"))
+  expect_no_error(PC.biplot.plot(DEprot.PCA.object = pca, color.column = "condition", shape.column = "replicate", label.column = "replicate"))
 })
 
 
 
 
-test_that("plot.counts works", {
-  expect_no_error(plot.counts(DEprot.object = DEprot::test.toolbox$dpo.imp))
+test_that("counts.plot works", {
+  expect_no_error(counts.plot(DEprot.object = DEprot::test.toolbox$dpo.imp))
 })
 
 
-test_that("plot.upset works", {
-  expect_no_error(plot.upset(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma))
+test_that("upset.plot works", {
+  expect_no_error(upset.plot(DEprot.analyses.object = DEprot::test.toolbox$diff.exp.limma))
 })
 
 
