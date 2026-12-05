@@ -4,7 +4,7 @@ quality metrics are combined: (i) the median correlation of each sample against 
 the replicates of its own group), (ii) a robust squared Mahalanobis distance computed in the space of the
 first principal components, and (iii) the fraction of missing values. Each metric is compared to its own
 threshold and a sample is called an outlier when at least min.flags metrics are triggered.
-The vector of flagged samples can be passed directly to filter.samples."><!-- mathjax --><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js" integrity="sha256-nvJJv9wWKEm88qvoQl9ekL2J+k/RWIsaSScxxlsrv8k=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/config/TeX-AMS-MML_HTMLorMML.js" integrity="sha256-84DKXVJXs0/F8OTMzX4UR909+jtl4G7SPypPavF+GfA=" crossorigin="anonymous"></script><!--[if lt IE 9]>
+The vector of flagged samples can be passed directly to samples.filter."><!-- mathjax --><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js" integrity="sha256-nvJJv9wWKEm88qvoQl9ekL2J+k/RWIsaSScxxlsrv8k=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/config/TeX-AMS-MML_HTMLorMML.js" integrity="sha256-84DKXVJXs0/F8OTMzX4UR909+jtl4G7SPypPavF+GfA=" crossorigin="anonymous"></script><!--[if lt IE 9]>
 <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
 <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
 <![endif]--></head><body data-spy="scroll" data-target="#toc">
@@ -22,12 +22,15 @@ The vector of flagged samples can be passed directly to filter.samples."><!-- ma
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">DEprot</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.1.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">3.0.0</span>
       </span>
     </div>
 
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav"><li>
+  <a href="../articles/DEprot.html">Get started</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
 <li class="dropdown">
@@ -62,7 +65,7 @@ The vector of flagged samples can be passed directly to filter.samples."><!-- ma
   <div class="col-md-9 contents">
     <div class="page-header">
     <h1>detect.outliers</h1>
-    <small class="dont-index">Source: <a href="https://github.com/sebastian-gregoricchio/DEprot/blob/2.1.0/R/detect.outliers.R" class="external-link"><code>R/detect.outliers.R</code></a></small>
+    <small class="dont-index">Source: <a href="https://github.com/sebastian-gregoricchio/DEprot/blob/main/R/detect.outliers.R" class="external-link"><code>R/detect.outliers.R</code></a></small>
     <div class="hidden name"><code>detect.outliers.Rd</code></div>
     </div>
 
@@ -72,7 +75,7 @@ quality metrics are combined: (i) the median correlation of each sample against 
 the replicates of its own group), (ii) a robust squared Mahalanobis distance computed in the space of the
 first principal components, and (iii) the fraction of missing values. Each metric is compared to its own
 threshold and a sample is called an outlier when at least <code>min.flags</code> metrics are triggered.
-The vector of flagged samples can be passed directly to <a href="filter.samples.html">filter.samples</a>.</p>
+The vector of flagged samples can be passed directly to <a href="samples.filter.html">samples.filter</a>.</p>
     </div>
 
     <div id="ref-usage">

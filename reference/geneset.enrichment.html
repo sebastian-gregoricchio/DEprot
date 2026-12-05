@@ -17,12 +17,15 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">DEprot</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.1.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">3.0.0</span>
       </span>
     </div>
 
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav"><li>
+  <a href="../articles/DEprot.html">Get started</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
 <li class="dropdown">
@@ -57,7 +60,7 @@
   <div class="col-md-9 contents">
     <div class="page-header">
     <h1>geneset.enrichment</h1>
-    <small class="dont-index">Source: <a href="https://github.com/sebastian-gregoricchio/DEprot/blob/2.1.0/R/geneset.enrichment.R" class="external-link"><code>R/geneset.enrichment.R</code></a></small>
+    <small class="dont-index">Source: <a href="https://github.com/sebastian-gregoricchio/DEprot/blob/main/R/geneset.enrichment.R" class="external-link"><code>R/geneset.enrichment.R</code></a></small>
     <div class="hidden name"><code>geneset.enrichment.Rd</code></div>
     </div>
 
@@ -154,6 +157,9 @@
 <span class="r-in"><span>                                  pvalueCutoff <span class="op">=</span> <span class="fl">1</span>,</span></span>
 <span class="r-in"><span>                                  qvalueCutoff <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> qvalue::qvalue() could not estimate q-values; the qvalue column is NA and p.adjust is unaffected. Reason: missing values and NaN's not allowed if 'na.rm' is FALSE</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> The package 'aPEAR' is not installed: the pathway networks will not be computed.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 'aPEAR' is archived on CRAN, it can be installed from the CRAN archive with:</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   install.packages("https://cran.r-project.org/src/contrib/Archive/aPEAR/aPEAR_1.0.0.tar.gz", repos = NULL, type = "source")</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>qvalue could not be estimated for any term; qvalueCutoff = 1 was not applied. Filter on p.adjust instead.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Scale for <span style="color: #00BB00;">fill</span> is already present.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Adding another scale for <span style="color: #00BB00;">fill</span>, which will replace the existing scale.</span>

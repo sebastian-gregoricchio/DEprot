@@ -17,12 +17,15 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">DEprot</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.1.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">3.0.0</span>
       </span>
     </div>
 
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav"><li>
+  <a href="../articles/DEprot.html">Get started</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
 <li class="dropdown">
@@ -57,7 +60,7 @@
   <div class="col-md-9 contents">
     <div class="page-header">
     <h1>expression.boxplot</h1>
-    <small class="dont-index">Source: <a href="https://github.com/sebastian-gregoricchio/DEprot/blob/2.1.0/R/expression.boxplot.R" class="external-link"><code>R/expression.boxplot.R</code></a></small>
+    <small class="dont-index">Source: <a href="https://github.com/sebastian-gregoricchio/DEprot/blob/main/R/expression.boxplot.R" class="external-link"><code>R/expression.boxplot.R</code></a></small>
     <div class="hidden name"><code>expression.boxplot.Rd</code></div>
     </div>
 
@@ -157,7 +160,7 @@
 
 
 <dt id="arg-paired-test">paired.test<a class="anchor" aria-label="anchor" href="#arg-paired-test"></a></dt>
-<dd><p>Logical value indicating whether paired statistical tests should be performed. The samples are matched between groups through the IDs stored in <code>replicate.column</code>, as in <code>diff.analyses</code>, and each comparison uses only the replicates measured in both groups. The t-tests become paired t-tests and the Wilcoxon rank-sum test a Wilcoxon signed-rank test. With more than two groups the global p-value comes from a repeated-measures ANOVA (<code>"t.test"</code>, <code>"anova"</code>) or from a Friedman test (<code>"wilcox.test"</code>, <code>"kruskal.test"</code>), computed on the replicates measured in all the groups. The pairing applies to the global p-value also when <code>pairwise.comparisons = FALSE</code>. Default: <code>FALSE</code>.</p></dd>
+<dd><p>Logical value indicating whether paired statistical tests should be performed. The samples are matched between groups through the IDs stored in <code>replicate.column</code>, as in <code>run.diff.analyses</code>, and each comparison uses only the replicates measured in both groups. The t-tests become paired t-tests and the Wilcoxon rank-sum test a Wilcoxon signed-rank test. With more than two groups the global p-value comes from a repeated-measures ANOVA (<code>"t.test"</code>, <code>"anova"</code>) or from a Friedman test (<code>"wilcox.test"</code>, <code>"kruskal.test"</code>), computed on the replicates measured in all the groups. The pairing applies to the global p-value also when <code>pairwise.comparisons = FALSE</code>. Default: <code>FALSE</code>.</p></dd>
 
 
 <dt id="arg-replicate-column">replicate.column<a class="anchor" aria-label="anchor" href="#arg-replicate-column"></a></dt>
