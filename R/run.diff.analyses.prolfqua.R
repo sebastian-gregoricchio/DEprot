@@ -63,7 +63,7 @@
 #'
 #' @return An object of class \code{DEprot.analyses}
 #'
-#' @examples
+#' @examplesIf requireNamespace("prolfqua", quietly = TRUE)
 #' dpo <- run.diff.analyses.prolfqua(DEprot.object = DEprot::test.toolbox$dpo.imp,
 #'                               contrast.list = list(c("condition", "FBS", "6h.DMSO"),
 #'                                                    c("condition", "6h.10nM.E2", "6h.DMSO")),

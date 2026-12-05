@@ -24,6 +24,8 @@ Changes needed for the CRAN submission. **This version breaks backward compatibi
 - the overview and time course vignettes have been moved to `vignettes/articles/`: they are now articles of the website only, and are not included in the package anymore (they take about 10 minutes to build and are larger than the size allowed by CRAN). Their address on the website does not change
 - added a short vignette (`vignette("DEprot")`) going through the main steps of an analysis. On the website it is the *Get started* page
 - `test.toolbox`, `dpo.imputed.counts` and `rime.dpo` are smaller: the plots they contain kept the environment of the function that built them, hence the whole analysis. Once serialized, `test.toolbox` goes from 363 to 85 MB and loads in 1.5 instead of 10 seconds; the data and the plots are unchanged. The new `inst/scripts/slim.datasets.R` is used by `mydataset.R` before saving the datasets
+- the protein networks (`protein.network` slot) of `test.toolbox$gsea.results` and `test.toolbox$ora.results` have been rebuilt with the current `clusterProfiler::cnetplot()`. The old ones were built with `ggraph`, which is not a dependency of `DEprot`, and R-devel reports it when checking the datasets
+- the examples of `run.diff.analyses.prolfqua()` run only if `prolfqua` is installed
 
 <br>
 

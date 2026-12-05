@@ -91,6 +91,7 @@ contrast, while values above or below 1 indicate a sample whose fold changes are
 the scaling. A warning is raised when the factors deviate more than 15\% from unity.
 }
 \examples{
+\dontshow{if (requireNamespace("prolfqua", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 dpo <- run.diff.analyses.prolfqua(DEprot.object = DEprot::test.toolbox$dpo.imp,
                               contrast.list = list(c("condition", "FBS", "6h.DMSO"),
                                                    c("condition", "6h.10nM.E2", "6h.DMSO")),
@@ -106,7 +107,7 @@ dpo <- run.diff.analyses.prolfqua(DEprot.object = DEprot::test.toolbox$dpo.norm,
                               which.data = "normalized",
                               linear.FC.th = 1.2)
 
-
+\dontshow{\}) # examplesIf}
 }
 \author{
 Sebastian Gregoricchio
