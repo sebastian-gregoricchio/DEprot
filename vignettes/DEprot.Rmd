@@ -1,7 +1,9 @@
 ---
 title: "DEprot: quick start"
 author: "Sebastian Gregoricchio"
-output: rmarkdown::html_vignette
+output:
+  rmarkdown::html_vignette:
+    toc: true
 vignette: >
   %\VignetteIndexEntry{DEprot: quick start}
   %\VignetteEngine{knitr::rmarkdown}
