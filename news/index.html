@@ -89,6 +89,8 @@
 <li>added a short vignette (<code><a href="../articles/DEprot.html">vignette("DEprot")</a></code>) going through the main steps of an analysis. On the website it is the <em>Get started</em> page</li>
 <li>
 <code>test.toolbox</code>, <code>dpo.imputed.counts</code> and <code>rime.dpo</code> are smaller: the plots they contain kept the environment of the function that built them, hence the whole analysis. Once serialized, <code>test.toolbox</code> goes from 363 to 85 MB and loads in 1.5 instead of 10 seconds; the data and the plots are unchanged. The new <code>inst/scripts/slim.datasets.R</code> is used by <code>mydataset.R</code> before saving the datasets</li>
+<li>the protein networks (<code>protein.network</code> slot) of <code>test.toolbox$gsea.results</code> and <code>test.toolbox$ora.results</code> have been rebuilt with the current <code><a href="https://rdrr.io/pkg/ggtangle/man/cnetplot.html" class="external-link">clusterProfiler::cnetplot()</a></code>. The old ones were built with <code>ggraph</code>, which is not a dependency of <code>DEprot</code>, and R-devel reports it when checking the datasets</li>
+<li>the examples of <code><a href="../reference/run.diff.analyses.prolfqua.html">run.diff.analyses.prolfqua()</a></code> run only if <code>prolfqua</code> is installed</li>
 </ul><p><br></p>
 </div>
     <div class="section level2">

@@ -192,14 +192,12 @@ the scaling. A warning is raised when the factors deviate more than 15% from uni
 
     <div id="ref-examples">
     <h2>Examples</h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">dpo</span> <span class="op">&lt;-</span> <span class="fu">run.diff.analyses.prolfqua</span><span class="op">(</span>DEprot.object <span class="op">=</span> <span class="fu">DEprot</span><span class="fu">::</span><span class="va"><a href="test.toolbox.html">test.toolbox</a></span><span class="op">$</span><span class="va">dpo.imp</span>,</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># requireNamespace("prolfqua", quietly = TRUE)</span></span></span>
+<span class="r-in"><span><span class="va">dpo</span> <span class="op">&lt;-</span> <span class="fu">run.diff.analyses.prolfqua</span><span class="op">(</span>DEprot.object <span class="op">=</span> <span class="fu">DEprot</span><span class="fu">::</span><span class="va"><a href="test.toolbox.html">test.toolbox</a></span><span class="op">$</span><span class="va">dpo.imp</span>,</span></span>
 <span class="r-in"><span>                              contrast.list <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"condition"</span>, <span class="st">"FBS"</span>, <span class="st">"6h.DMSO"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                                                   <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"condition"</span>, <span class="st">"6h.10nM.E2"</span>, <span class="st">"6h.DMSO"</span><span class="op">)</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                              strategy <span class="op">=</span> <span class="st">"lm"</span>,</span></span>
 <span class="r-in"><span>                              linear.FC.th <span class="op">=</span> <span class="fl">1.2</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> The package 'prolfqua' is required to perform the differential analyses with 'run.diff.analyses.prolfqua'.</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> Install it with:  BiocManager::install('prolfqua')</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> (or re-run in an interactive session with `install.missing = "always"`).</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Counts already normalized: the re-normalization of prolfqua can be skipped</span></span></span>
@@ -209,11 +207,8 @@ the scaling. A warning is raised when the factors deviate more than 15% from uni
 <span class="r-in"><span>                              robust.scaling <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
 <span class="r-in"><span>                              which.data <span class="op">=</span> <span class="st">"normalized"</span>,</span></span>
 <span class="r-in"><span>                              linear.FC.th <span class="op">=</span> <span class="fl">1.2</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> The package 'prolfqua' is required to perform the differential analyses with 'run.diff.analyses.prolfqua'.</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> Install it with:  BiocManager::install('prolfqua')</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> (or re-run in an interactive session with `install.missing = "always"`).</span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="op">}</span></span></span>
 </code></pre></div>
     </div>
   </div>
