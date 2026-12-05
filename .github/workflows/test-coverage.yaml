@@ -31,9 +31,11 @@ jobs:
       # repeated here: a package listed both in DESCRIPTION and in 'extra-packages'
       # gives pak two direct references to reconcile, which currently fails with
       # "$ operator is invalid for atomic vectors".
+      # aPEAR (archived on CRAN) and prolfqua (Bioconductor, only for R >= 4.6) are optional
+      # (Suggests): '=?ignore-unavailable' installs them only when available, otherwise pak would stop.
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::covr, any::xml2
+          extra-packages: any::covr, any::xml2, aPEAR=?ignore-unavailable, prolfqua=?ignore-unavailable
           needs: coverage
 
       - name: Test coverage
@@ -43,8 +45,7 @@ jobs:
             clean = FALSE,
             line_exclusions = list(
               "R/zzz.R",
-              "R/globals.R",
-              "R/options.R"
+              "R/globals.R"
             ),
             install_path = file.path(normalizePath(Sys.getenv("RUNNER_TEMP"), winslash = "/"), "package")
           )
